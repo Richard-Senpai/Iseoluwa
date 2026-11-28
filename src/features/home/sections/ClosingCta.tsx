@@ -6,7 +6,6 @@ import { Label } from '@/components/ui/Label';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { SplitReveal } from '@/components/motion/SplitReveal';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { SurfaceTransition } from '@/components/motion/SurfaceTransition';
 import { HOME_CONTENT } from '@/features/home/home.content';
 import { SITE_CONTENT } from '@/content/site';
@@ -15,12 +14,11 @@ import { useUIStore } from '@/store/ui.store';
 import { track } from '@/lib/analytics';
 
 /**
- * Section 11: Closing call to action & Rising Tide (Home Prompt Section 4.11 & 4.12 + Fixes Part 3)
+ * Section 11: Closing call to action & Rising Tide (Home Prompt Section 4.11 & 4.12)
  * - Section label: 08 / LET'S TALK
  * - Headline (Display XL) in first 10 columns (`lg:col-span-10`), left-aligned with section label
  * - Large email link (`hello@iseoluwa.com`) that copies to clipboard on click with "Copied" confirmation
  * - Buttons: "Start a project" and "Book a free 20-minute call", plus "Message us on WhatsApp"
- * - Final appearance of the FlowingLine (Occurrence 4 of 4) inside the bottom tide zone
  */
 export function ClosingCta() {
   const { closingCta } = HOME_CONTENT;
@@ -123,19 +121,8 @@ export function ClosingCta() {
             <p className="text-label-mono text-ink-muted">{closingCta.reassurance}</p>
           </div>
         </Container>
-
-        {/* Final appearance of the FlowingLine (Occurrence 4 of 4), inside the bottom tide zone */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 w-full">
-          <FlowingLine
-            weight="hero"
-            amplitude={24}
-            frequency={0.0042}
-            speed={0.024}
-            drawOnScroll
-            className="h-24 md:h-36"
-          />
-        </div>
       </section>
     </SurfaceTransition>
   );
 }
+

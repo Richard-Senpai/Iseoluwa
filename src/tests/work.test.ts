@@ -13,7 +13,6 @@ import {
 } from '@/content/projects';
 import { parsePackagePrice } from '@/components/ui/PackagePrice';
 import { getActiveSocials, SITE_CONTENT } from '@/content/site';
-import { countLitWords, mapNameSceneProgress } from '@/features/about/sections/NameScene';
 
 describe('Work data model: concept projects, real websites & sample layouts', () => {
   it('defines three ordered categories: branding, websites, marketing', () => {
@@ -92,26 +91,6 @@ describe('Work data model: concept projects, real websites & sample layouts', ()
     expect(getCategoryBySlug('digital-marketing')?.slug).toBe('marketing');
     expect(getCategoryBySlug('unknown')).toBeUndefined();
     expect(getProjectBySlug('branding', 'non-existent')).toBeUndefined();
-  });
-});
-
-describe('NameScene progress mapping & word lighting math', () => {
-  it('maps 0..0.08 to 0, 0.08..0.92 linearly to 0..1, and 0.92..1.0 to 1', () => {
-    expect(mapNameSceneProgress(0)).toBe(0);
-    expect(mapNameSceneProgress(0.05)).toBe(0);
-    expect(mapNameSceneProgress(0.08)).toBe(0);
-    expect(mapNameSceneProgress(0.5)).toBeCloseTo(0.5, 4);
-    expect(mapNameSceneProgress(0.92)).toBe(1);
-    expect(mapNameSceneProgress(0.96)).toBe(1);
-    expect(mapNameSceneProgress(1)).toBe(1);
-  });
-
-  it('lights 0 words at start, proportional words mid-scroll, and 100% of words at or after 0.92 raw progress', () => {
-    const wordCount = 19;
-    expect(countLitWords(mapNameSceneProgress(0.04), wordCount)).toBe(0);
-    expect(countLitWords(mapNameSceneProgress(0.5), wordCount)).toBe(10);
-    expect(countLitWords(mapNameSceneProgress(0.92), wordCount)).toBe(wordCount);
-    expect(countLitWords(mapNameSceneProgress(1.0), wordCount)).toBe(wordCount);
   });
 });
 

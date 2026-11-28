@@ -106,7 +106,7 @@ export function BudgetPicker({
           className="font-sans text-base font-medium text-ink md:text-lg"
         >
           <span>{budgetPicker.label}</span>
-          <span aria-hidden="true" className="ml-1 text-accent">
+          <span aria-hidden="true" className="ml-1 text-ink">
             *
           </span>
         </label>
@@ -144,7 +144,7 @@ export function BudgetPicker({
         <p
           data-testid="budget-display-readout"
           className={cn(
-            'text-display-l font-medium tracking-[-0.03em] transition-opacity duration-200',
+            'text-display-l font-medium tracking-[-0.03em] transition-colors duration-200',
             budgetAdvise || !activeRangeDef ? 'text-ink-muted' : 'text-ink',
           )}
         >
@@ -152,45 +152,28 @@ export function BudgetPicker({
         </p>
       </div>
 
-      {/* Stepped Ribbon Slider (hidden in reduced motion in favour of plain step buttons below) */}
+      {/* Plain, clean, accessible styled range input (thin neutral track, filled portion in --ink, round handle with visible focus ring) */}
       {!shouldSimplifyMotion && (
         <div
           className={cn(
-            'relative py-4 transition-opacity duration-200',
-            budgetAdvise && 'pointer-events-none opacity-40',
+            'relative py-4',
+            budgetAdvise && 'pointer-events-none',
           )}
         >
-          {/* Tapered ribbon background track */}
-          <div className="relative h-4 w-full rounded-pill bg-line/60">
-            {/* Active tapered green ribbon fill */}
+          {/* Thin neutral track with --ink fill and round handle */}
+          <div className="pointer-events-none relative h-1.5 w-full rounded-pill bg-line">
             <div
               aria-hidden="true"
-              style={{ width: `${Math.max(6, fillPercent)}%` }}
-              className="h-full rounded-pill bg-accent transition-[width] duration-200 ease-out"
+              style={{ width: `${fillPercent}%` }}
+              className="h-full rounded-pill bg-ink transition-[width] duration-150 ease-out"
             />
-
-            {/* Step tick markers */}
-            <div
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-between px-2"
-            >
-              {BUDGET_RANGES.map((range) => {
-                const isReached =
-                  activeRangeDef && range.stepIndex <= activeRangeDef.stepIndex;
-                return (
-                  <span
-                    key={range.id}
-                    className={cn(
-                      'h-2 w-2 rounded-full transition-colors',
-                      isReached ? 'bg-bg' : 'bg-ink/35',
-                    )}
-                  />
-                );
-              })}
-            </div>
+              style={{ left: `${fillPercent}%` }}
+              className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-bg"
+            />
           </div>
 
-          {/* Native accessible range input overlaid across the track */}
           <input
             id={sliderId}
             type="range"
@@ -205,7 +188,7 @@ export function BudgetPicker({
             aria-valuenow={currentStepIndex}
             aria-valuetext={displayReadout}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            className="absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent focus-visible:rounded-pill focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-line-accent [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-transparent"
           />
         </div>
       )}
@@ -214,10 +197,7 @@ export function BudgetPicker({
       <div
         role="group"
         aria-label={budgetPicker.sliderAriaLabel}
-        className={cn(
-          'grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3',
-          budgetAdvise && 'opacity-50',
-        )}
+        className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"
       >
         {BUDGET_RANGES.map((range) => {
           const isSelected = !budgetAdvise && budgetRange === range.id;
@@ -232,7 +212,7 @@ export function BudgetPicker({
                 'flex min-h-[48px] items-center justify-between rounded-card border px-4 py-3 text-left font-mono text-xs transition-colors duration-200',
                 isSelected
                   ? 'border-2 border-line-accent bg-bg font-medium text-ink'
-                  : 'border-line bg-bg/60 text-ink-muted hover:border-ink hover:text-ink',
+                  : 'border-line bg-bg text-ink-muted hover:border-ink hover:text-ink',
               )}
             >
               <span>{`0${range.stepIndex}`}</span>

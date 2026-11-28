@@ -3,7 +3,7 @@ import {
   ABOUT_CONTENT,
   AboutHero,
   TheName,
-  TeamStory,
+  TheTeam,
   VisionMissionGoal,
   OurValues,
   WhyUs,
@@ -39,14 +39,14 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* 1. Hero (with thick FlowingLine #1) */}
+      {/* 1. Hero */}
       <AboutHero />
 
       {/* 2. The Name — 01 / THE NAME */}
       <TheName />
 
-      {/* 3. TeamStory — 02 / FOUNDER -> CO-FOUNDER -> DEVELOPER -> MARKETING (with thick FlowingLine #2 + Reach me block) */}
-      <TeamStory />
+      {/* 3. The Team — 02 / THE TEAM (Levitating Card Carousel + Native Profile Dialogs) */}
+      <TheTeam />
 
       {/* 4. Vision, Mission, and Goal — 03 / WHAT DRIVES US (inverse surface) */}
       <VisionMissionGoal />
@@ -69,8 +69,9 @@ export default function AboutPage() {
       {/* 10. Testimonials (reused from Home; renders nothing while empty) */}
       <Testimonials />
 
-      {/* 11. Closing Call to Action + Surface Colour Transition into Footer (with thick FlowingLine #3) */}
+      {/* 11. Closing Call to Action + Surface Colour Transition into Footer */}
       <AboutClosingCta />
     </>
   );
 }
+

@@ -83,10 +83,16 @@ export const ABOUT_CONTENT = {
     pronunciation: 'Pronounced ee-sheh-oh-loo-wah',
   },
 
-  nameSectionMedia: {
-    manifestUrl: '/media/scrub/name-section/manifest.json',
-    alt: 'An object gradually refined from rough stone into a smooth white form as you scroll',
-    caption: null as string | null,
+  teamSection: {
+    sectionLabel: '02 / THE TEAM',
+    headline: 'Meet the people behind Iséoluwa.',
+    body: 'Swipe through the team, and tap a card to read more.',
+    dragHint: 'DRAG OR SWIPE',
+    prevAriaLabel: 'Previous team member',
+    nextAriaLabel: 'Next team member',
+    cursorDragLabel: 'Drag',
+    cursorOpenLabel: 'Open',
+    carouselAriaLabel: 'Iséoluwa team carousel',
   },
 
   founderSection: {

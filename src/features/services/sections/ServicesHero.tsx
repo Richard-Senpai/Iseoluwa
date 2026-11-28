@@ -6,7 +6,6 @@ import { Label } from '@/components/ui/Label';
 import { Button } from '@/components/ui/Button';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import { Reveal } from '@/components/motion/Reveal';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { SERVICES_CONTENT } from '@/features/services/services.content';
 import { useMotionPreference } from '@/hooks/useMotionPreference';
@@ -17,7 +16,6 @@ import { track } from '@/lib/analytics';
  * - Mono label `SERVICES`
  * - Headline (Display XL): Everything you need to launch and grow, in one place.
  * - Body L text + "Start a project" & "See packages" buttons + mono reassurance
- * - Thick FlowingLine Occurrence 1 of 3 on `/services`
  */
 export function ServicesHero() {
   const { hero } = SERVICES_CONTENT;
@@ -79,19 +77,7 @@ export function ServicesHero() {
           </div>
         </Reveal>
       </Container>
-
-      {/* Thick FlowingLine Occurrence 1 of 3 on /services */}
-      <div className="pointer-events-none mt-10 w-full md:mt-14">
-        <FlowingLine
-          weight="hero"
-          amplitude={26}
-          frequency={0.004}
-          speed={0.022}
-          reactToPointer
-          drawOnScroll
-          className="h-28 md:h-40"
-        />
-      </div>
     </section>
   );
 }
+

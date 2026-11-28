@@ -47,6 +47,8 @@ export interface TeamFounderNote {
   authorTitle: string;
 }
 
+export type TeamCardTheme = 'white' | 'black' | 'dark-green';
+
 export interface TeamMember {
   id: TeamMemberId;
   orderNumber: string;
@@ -69,3 +71,4 @@ export interface TeamMember {
   quickFacts?: readonly TeamFounderQuickFact[];
   note?: TeamFounderNote;
 }
+

@@ -1,6 +1,6 @@
 import { SITE_CONTENT } from '@/content/site';
 import { TEAM_PORTRAIT_BLUR } from '@/content/team-blur';
-import type { TeamMember } from '@/types/team';
+import type { TeamCardTheme, TeamMember } from '@/types/team';
 
 /**
  * Single source of truth for the Iséoluwa team (`src/content/team.ts`).
@@ -231,16 +231,49 @@ export const team: readonly TeamMember[] = [
 
 export const TEAM = team;
 
-export const TEAM_STORY_CONTENT = {
-  sectionIndexPrefix: '02 /',
-  totalCountFormatted: '04',
-  skipLabel: 'Skip team',
-  skipTargetId: 'what-drives-us',
-  cursorLabel: 'Hello',
-  railAriaLabel: 'Team members',
-  chaptersAriaLabel: 'Team story tiles',
+export const TEAM_THEME_CYCLE: readonly TeamCardTheme[] = [
+  'white',
+  'black',
+  'dark-green',
+] as const;
+
+/**
+ * Assigns card themes in the cycle `white`, `black`, `dark-green` repeating,
+ * ensuring no two neighbouring cards share a theme — including at the endless
+ * loop wrap-around (last card touching first card).
+ * For 4 members: `['white', 'black', 'dark-green', 'black']`.
+ */
+export function assignTeamCardThemes(count: number): TeamCardTheme[] {
+  if (count <= 0) return [];
+  const themes: TeamCardTheme[] = Array.from(
+    { length: count },
+    (_, i) => TEAM_THEME_CYCLE[i % TEAM_THEME_CYCLE.length]!,
+  );
+
+  if (count > 1 && themes[count - 1] === themes[0]) {
+    const firstTheme = themes[0];
+    const prevTheme = themes[count - 2];
+    const replacement = TEAM_THEME_CYCLE.find(
+      (t) => t !== firstTheme && t !== prevTheme,
+    );
+    if (replacement) {
+      themes[count - 1] = replacement;
+    }
+  }
+
+  return themes;
+}
+
+export const TEAM_CARDS_CONTENT = {
+  openProfileAriaPrefix: 'Open profile for',
   focusHeadingLabel: 'FOCUS',
-  founderHeadingPrefix: 'Meet',
+  chaptersHeadingLabel: 'THE FOUNDER IN FOUR CHAPTERS',
+  founderNoteLabel: 'FOUNDER\u2019S NOTE',
+  closeDialogLabel: 'Close profile dialog',
+  prevMemberLabel: 'Previous team member',
+  nextMemberLabel: 'Next team member',
+  studioWhatsappLabel: 'Studio WhatsApp',
+  studioInstagramLabel: 'Studio Instagram',
   linkLabels: {
     portfolio: 'Portfolio',
     email: 'Email',
@@ -251,3 +284,4 @@ export const TEAM_STORY_CONTENT = {
     behance: 'Behance',
   },
 } as const;
+

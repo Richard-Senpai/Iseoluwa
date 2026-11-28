@@ -57,7 +57,7 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* 1. Hero (with thick FlowingLine #1) */}
+      {/* 1. Hero */}
       <ServicesHero />
 
       {/* 2. Sticky Service Navigation and Intro Statement */}
@@ -68,7 +68,7 @@ export default function ServicesPage() {
         <ServiceSection key={service.slug} service={service} />
       ))}
 
-      {/* 6. How We Work — 04 / PROCESS (with thick FlowingLine #2 + How we communicate) */}
+      {/* 6. How We Work — 04 / PROCESS */}
       <ServicesProcess />
 
       {/* 7. Packages — 05 / PACKAGES (7 packages, comparison table, add-ons, terms, matcher) */}
@@ -80,7 +80,7 @@ export default function ServicesPage() {
       {/* 9. Testimonials (renders nothing while empty) */}
       <Testimonials />
 
-      {/* 10. Closing Call to Action & Rising Tide Footer Transition (with thick FlowingLine #3) */}
+      {/* 10. Closing Call to Action & Rising Tide Footer Transition */}
       <ClosingCta />
     </>
   );

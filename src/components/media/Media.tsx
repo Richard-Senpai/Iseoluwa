@@ -54,13 +54,14 @@ export function Media({
           src={src}
           alt={alt}
           fill
+          draggable={false}
           priority={priority}
           loading={priority ? undefined : loading}
           placeholder={blurDataURL ? 'blur' : 'empty'}
           blurDataURL={blurDataURL}
           sizes={sizes}
           style={objectPosition ? { objectPosition } : undefined}
-          className="object-cover"
+          className="object-cover select-none"
         />
       </div>
     );

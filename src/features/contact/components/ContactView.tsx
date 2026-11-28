@@ -2,7 +2,6 @@
 
 import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { SplitReveal } from '@/components/motion/SplitReveal';
 import { CONTACT_CONTENT } from '../contact.content';
 import { ContactInfoColumn } from './ContactInfoColumn';
@@ -14,9 +13,9 @@ export interface ContactViewProps {
 }
 
 /**
- * Contact Page View (Fixes Prompt Part 1 & Part 3):
+ * Contact Page View:
  * - Header area with mono label `CONTACT`, Display XL `h1` aligned to the first 10 columns
- *   with its left edge matching the mono label, Body L intro, mono reassurance, and a single thick `FlowingLine`.
+ *   with its left edge matching the mono label, Body L intro, and mono reassurance.
  * - Main 2-column form section is completely exempt from scroll-linked or entrance effects so
  *   every ancestor from each form field up to `body` has `filter: none`, `backdrop-filter: none`,
  *   `opacity: 1`, `transform: none`, and `will-change: auto` at all scroll positions.
@@ -26,12 +25,8 @@ export function ContactView({ initialPackageSlug, initialSource }: ContactViewPr
 
   return (
     <div className="bg-bg text-ink">
-      {/* Header Section with single thick FlowingLine */}
+      {/* Header Section */}
       <section className="relative isolate overflow-hidden border-b border-line pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 md:h-60">
-          <FlowingLine path="loop" weight="hero" reactToPointer />
-        </div>
-
         <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-10">
@@ -50,7 +45,7 @@ export function ContactView({ initialPackageSlug, initialSource }: ContactViewPr
         </Container>
       </section>
 
-      {/* Main 2-column content: completely exempt from scroll-linked or entrance effects (Part 1) */}
+      {/* Main 2-column content: completely exempt from scroll-linked or entrance effects */}
       <section id="contact-main-section" className="relative bg-bg py-16 md:py-24">
         <Container>
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
@@ -69,3 +64,4 @@ export function ContactView({ initialPackageSlug, initialSource }: ContactViewPr
     </div>
   );
 }
+

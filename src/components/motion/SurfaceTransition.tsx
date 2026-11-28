@@ -13,11 +13,22 @@ export interface SurfaceTransitionProps {
 }
 
 /**
+ * Small self-contained SVG path helper for the rising-tide footer top edge.
+ */
+export function buildRisingTideEdgePath(width = 1440, height = 48): string {
+  const c1x = Math.round(width * 0.25);
+  const c2x = Math.round(width * 0.75);
+  const startY = Math.round(height * 0.67);
+  const endY = Math.round(height * 0.25);
+  return `M0,${startY} C${c1x},0 ${c2x},${height} ${width},${endY} L${width},${height} L0,${height} Z`;
+}
+
+/**
  * Reusable `SurfaceTransition` ("Rising Tide") motion component
- * (Design System Section 14.3 & Fixes Prompt Section 3.3):
+ * (Design System Section 14.3):
  * - Never interpolates text or background colours through mid-grey.
  * - Keeps the closing section's text in its constant theme colour (`--ink`) at all scroll positions.
- * - A dark panel (`#0A0A0A` in light mode, `#06150E` in dark mode) with a gentle wave top edge
+ * - A dark panel (`#0A0A0A` in light mode, `#06150E` in dark mode) with a curved top edge
  *   rises from the bottom padding zone (`clamp(128px, 24vh, 280px)`) scrubbed to scroll and
  *   reversible when scrolling up.
  * - No text sits inside the tide zone while it is rising.
@@ -99,13 +110,13 @@ export function SurfaceTransition({ children, className }: SurfaceTransitionProp
             data-testid="rising-tide-panel"
             className="flex h-full w-full flex-col"
           >
-            {/* Gentle wave top edge */}
+            {/* Curved top edge via self-contained utility */}
             <svg
               viewBox="0 0 1440 48"
               preserveAspectRatio="none"
               className="block h-8 w-full shrink-0 fill-[#0a0a0a] dark:fill-[#06150e] md:h-12"
             >
-              <path d="M0,32 C360,0 1080,48 1440,12 L1440,48 L0,48 Z" />
+              <path d={buildRisingTideEdgePath(1440, 48)} />
             </svg>
             <div className="w-full flex-1 bg-[#0a0a0a] dark:bg-[#06150e]" />
           </div>
@@ -114,3 +125,4 @@ export function SurfaceTransition({ children, className }: SurfaceTransitionProp
     </div>
   );
 }
+

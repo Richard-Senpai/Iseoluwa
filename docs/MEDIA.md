@@ -1,6 +1,6 @@
 # Iséoluwa Website — Media Assets & Concept Projects Guide
 
-This document lists every media file in `public/media/concepts/<slug>/` and `public/images/`, its license/source, and step-by-step instructions for regenerating concept assets or replacing them with live client work.
+This document lists every media file in `public/media/concepts/<slug>/`, `public/media/team/`, and `public/media/projects/`, its license/source, and step-by-step instructions for regenerating concept assets or replacing them with live client work.
 
 ---
 
@@ -59,6 +59,8 @@ Original team portraits are stored in `assets/originals/team/` (outside `public/
 | 3 | **Abdulmaleek Asimiyu** | Developer | `maleek-portrait.png` | `maleek-portrait.{webp,avif}`, `-800.{webp,avif}`, `-1600.{webp,avif}` | `{ x: 0.48, y: 0.44 }` | Found & processed |
 | 4 | **Jessica Omotayo** | Marketer and Social Media Manager | `jessica-portrait.png` | `jessica-portrait.{webp,avif}`, `-800.{webp,avif}`, `-1600.{webp,avif}` | `{ x: 0.5, y: 0.38 }` | Found & processed |
 
+If a member's portrait is ever missing, `TeamCard` and `TeamDialog` automatically render a flat `--surface` block with the member's initials (never a generated face).
+
 To add or replace a team portrait:
 1. Place the high-resolution source portrait in `assets/originals/team/<id>-portrait.png` (or `.jpg`/`.webp`).
 2. Adjust the member's `focalPoint` in `scripts/team-images.mjs` and `src/content/team.ts` if needed.
@@ -66,34 +68,9 @@ To add or replace a team portrait:
 
 ---
 
-## 5. Name Section Scroll-Scrub Media (`public/media/scrub/name-section/` & `pnpm media:scrub`)
+## 5. Archived Originals (`assets/originals/`)
 
-- **Original Video Location**: `assets/originals/name-section-source.mp4` (`19.22 MB`, `720×1280`, `19.970s @ 24 fps`, `h264`, audio track stripped during processing; never placed in `public/`).
-- **Generated Output (`public/media/scrub/name-section/`)**:
-  - `desktop/frame_0001.webp` .. `frame_0190.webp`: 190 frames (`720×1280`, WebP q=78) — **3.35 MB** (`3,516,092 bytes`, within the 8 MB budget).
-  - `mobile/frame_0001.webp` .. `frame_0190.webp`: 190 frames (`720×1280`, WebP q=74) — **2.99 MB** (`3,139,984 bytes`, within the 5 MB budget).
-  - `poster-first.webp` & `poster-last.webp`: Instant first-frame and reduced-motion/no-JS finished-frame posters.
-  - `manifest.json`: Frame counts, dimensions, URL patterns, aspect ratio (`9 / 16`), corner-sampled background colour (`#101010`), and 20 px base64 `blurDataURL`.
-- **Review Files**:
-  - `docs/media-review/name-section-contact-sheet.jpg` (24 evenly spaced frames across the sequence)
-  - `docs/media-review/name-section-report.md` (inspection details, cut analysis, and weights)
-
-### Re-Running with Different `--start`, `--end`, or `--frames` Values
-```bash
-# Default run (full 0.00s – 19.97s range, 190 frames):
-pnpm media:scrub --input assets/originals/name-section-source.mp4 --out public/media/scrub/name-section
-
-# Example: Scrub only the first transformation (0.00s to 5.20s, black -> smooth white "i"):
-pnpm media:scrub --input assets/originals/name-section-source.mp4 --out public/media/scrub/name-section --start 0 --end 5.2 --frames 120
-
-# Example: Scrub the second transformation (5.20s to 19.97s, white -> sculpted stone "i"):
-pnpm media:scrub --input assets/originals/name-section-source.mp4 --out public/media/scrub/name-section --start 5.2 --end 19.97 --frames 160
-```
-
-### Replacing the Animation with a New Video Later
-1. Replace `assets/originals/name-section-source.mp4` with the new source video file.
-2. Run `pnpm media:scrub --input assets/originals/name-section-source.mp4 --out public/media/scrub/name-section`.
-3. If the subject changed, update `ABOUT_CONTENT.nameSectionMedia.alt` in `src/features/about/about.content.ts`.
+- `assets/originals/name-section-source.mp4`: Original owner video file preserved untouched in `assets/originals/` and never served from `public/`.
 
 ---
 
@@ -122,10 +99,3 @@ pnpm sites:capture -- --skip-existing
 #    and 16:9 gallery-2.webp (2400x1350, <= 250 KB) into public/media/projects/<slug>/:
 pnpm sites:export
 ```
-
-### Replacing Manual Screenshots or Hiding Sample Layouts
-- **To supply manual screenshots for `divathea` (or any site behind a bot wall)**:
-  1. Save `desktop-hero.png`, `desktop-section-1.png`, `desktop-section-2.png`, `mobile-hero.png`, and `mobile-section-1.png` into `assets/originals/sites/divathea/`.
-  2. Run `pnpm sites:export` to regenerate `public/media/projects/divathea/{hero,gallery-1,gallery-2}.webp`.
-- **To hide the two `SAMPLE LAYOUT` entries once more real client websites are ready**:
-  - Flip `export const SHOW_SAMPLE_PROJECTS = false;` in `src/config/site.ts`.

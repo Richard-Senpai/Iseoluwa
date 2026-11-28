@@ -12,7 +12,6 @@ test.describe('Iséoluwa Work Section E2E Flow', () => {
 
     await expect(brandingPanel).toHaveAttribute('data-active', 'true');
     await expect(page.getByTestId('work-swiper-counter')).toHaveText('01 / 03');
-    await expect(page.getByTestId('flowing-line-canvas').first()).toBeVisible();
     await expect(brandingPanel.getByTestId('concept-project-badge')).toHaveText(
       'CONCEPT PROJECT',
     );

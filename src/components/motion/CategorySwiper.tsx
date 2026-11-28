@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { TransitionLink } from '@/components/motion/TransitionLink';
 import { CategoryPanel } from '@/features/work/components/CategoryPanel';
 import {
@@ -33,8 +32,7 @@ export interface CategorySwiperProps {
  * - Single `100dvh` stage with no vertical scroll.
  * - Three panels: Branding (light), Websites (black/inverse), Marketing (light).
  * - Momentum drag & velocity-based snapping (`Draggable`), rubber-band edge resistance,
- *   depth parallax on inner layers, drag-velocity tilt, background surface interpolation,
- *   and continuous FlowingLine moving at 60% of drag speed.
+ *   depth parallax on inner layers, drag-velocity tilt, and background surface interpolation.
  * - Supports mouse drag, touch (`touch-action: pan-y`), horizontal trackpad wheel,
  *   ArrowLeft/ArrowRight keys, clicking a peeking neighbour, and pagination tabs.
  */
@@ -59,7 +57,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
 
   const stageRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const lineWrapperRef = useRef<HTMLDivElement | null>(null);
   const activeIndexRef = useRef<number>(initialIdx);
   const stepWidthRef = useRef<number>(900);
   const wheelCooldownRef = useRef<boolean>(false);
@@ -111,7 +108,7 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
     window.history.replaceState({}, '', url.toString());
   }, []);
 
-  // Animate track, flowing line (60% speed), and depth parallax to a target panel index
+  // Animate track and depth parallax to a target panel index
   const animateToPanel = useCallback(
     (targetIdx: number, userTriggered = true) => {
       const clamped = Math.max(0, Math.min(total - 1, targetIdx));
@@ -129,7 +126,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
       }
 
       const trackEl = trackRef.current;
-      const lineWrap = lineWrapperRef.current;
       if (!trackEl) return;
 
       const step = stepWidthRef.current;
@@ -159,14 +155,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
         ease: MOTION.ease.smoothOut,
       });
 
-      if (lineWrap) {
-        gsap.to(lineWrap, {
-          x: targetX * MOTION.swiper.lineSpeedRatio,
-          duration: MOTION.duration.swiperSnap,
-          ease: MOTION.ease.smoothOut,
-        });
-      }
-
       // Reset inner depth layers smoothly
       const depthEls = trackEl.querySelectorAll<HTMLElement>('[data-depth]');
       gsap.to(depthEls, {
@@ -191,11 +179,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
         const gap = parseFloat(window.getComputedStyle(trackEl).columnGap || '24') || 24;
         stepWidthRef.current = firstPanel.offsetWidth + gap;
         gsap.set(trackEl, { x: -activeIndexRef.current * stepWidthRef.current });
-        if (lineWrapperRef.current) {
-          gsap.set(lineWrapperRef.current, {
-            x: -activeIndexRef.current * stepWidthRef.current * MOTION.swiper.lineSpeedRatio,
-          });
-        }
         applyStageSurface(activeIndexRef.current);
       };
 
@@ -242,13 +225,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
 
           const continuousProgress = Math.max(0, Math.min(total - 1, -rawX / step));
           applyStageSurface(continuousProgress);
-
-          // Flowing line moves at 60% of drag speed
-          if (lineWrapperRef.current) {
-            gsap.set(lineWrapperRef.current, {
-              x: rawX * MOTION.swiper.lineSpeedRatio,
-            });
-          }
 
           // Velocity-based gentle tilt & skew on active panel
           const tilt = gsap.utils.clamp(
@@ -407,22 +383,6 @@ export function CategorySwiper({ initialCategorySlug }: CategorySwiperProps) {
           ))}
         </ul>
       </nav>
-
-      {/* Continuous Flowing Line running across all three panels at 60% drag speed */}
-      <div
-        ref={lineWrapperRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-0 -z-0 w-[260vw] -translate-y-1/2 will-change-transform"
-      >
-        <FlowingLine
-          weight="hero"
-          amplitude={28}
-          frequency={0.0038}
-          speed={0.025}
-          reactToPointer
-          className="h-48 w-full md:h-64"
-        />
-      </div>
 
       {/* Top Stage Header Bar: WORK + 01 / 03 counter */}
       <Container className="relative z-10 flex items-center justify-between">

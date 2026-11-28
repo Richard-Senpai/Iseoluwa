@@ -4,7 +4,6 @@ import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
 import { Button } from '@/components/ui/Button';
 import { SplitReveal } from '@/components/motion/SplitReveal';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { SurfaceTransition } from '@/components/motion/SurfaceTransition';
 import { ABOUT_CONTENT } from '@/features/about/about.content';
 import { useMotionPreference } from '@/hooks/useMotionPreference';
@@ -12,11 +11,10 @@ import { useUIStore } from '@/store/ui.store';
 import { track } from '@/lib/analytics';
 
 /**
- * Section 11: Closing Call to Action & Rising Tide (About Prompt Section B3.11 & Fixes Part 3)
+ * Section 11: Closing Call to Action & Rising Tide (About Prompt Section B3.11)
  * - Headline in first 10 columns (`lg:col-span-10`) aligned with mono label: Ready to build something excellent?
  * - Text: Tell us about your project. We reply within one business day.
  * - Buttons: "Start a project" and "Book a free 20-minute call"
- * - Thick FlowingLine (`weight="hero"`, `drawOnScroll`) — Occurrence 3 of 3 on `/about`
  * - Wrapped in `SurfaceTransition` (Rising Tide) into the dark footer
  */
 export function AboutClosingCta() {
@@ -70,19 +68,8 @@ export function AboutClosingCta() {
             </Button>
           </div>
         </Container>
-
-        {/* Final occurrence of the thick FlowingLine on /about (3 of 3), inside the bottom tide zone */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 w-full">
-          <FlowingLine
-            weight="hero"
-            amplitude={24}
-            frequency={0.0042}
-            speed={0.024}
-            drawOnScroll
-            className="h-24 md:h-36"
-          />
-        </div>
       </section>
     </SurfaceTransition>
   );
 }
+

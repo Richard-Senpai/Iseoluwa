@@ -3,7 +3,15 @@
 import { create } from 'zustand';
 import type { CurrencyCode } from '@/content/packages';
 
-export type CursorVariant = 'default' | 'view' | 'talk' | 'play' | 'drag' | 'enter' | 'hello';
+export type CursorVariant =
+  | 'default'
+  | 'view'
+  | 'talk'
+  | 'play'
+  | 'drag'
+  | 'enter'
+  | 'hello'
+  | 'open';
 
 interface UIState {
   isMenuOpen: boolean;

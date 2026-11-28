@@ -3,14 +3,13 @@
 import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
 import { SplitReveal } from '@/components/motion/SplitReveal';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { SERVICES_CONTENT } from '@/features/services/services.content';
 
 /**
  * Section 6: How We Work (`src/features/services/sections/ServicesProcess.tsx`)
  * - Section label `04 / PROCESS`
  * - Headline: A clear process, so you always know what happens next.
- * - Seven steps connected by the thick FlowingLine (Occurrence 2 of 3 on `/services`), which draws on scroll
+ * - Seven numbered steps with large mono numerals separated by hairlines (no connector line)
  * - Followed by the "How we communicate" block
  */
 export function ServicesProcess() {
@@ -30,34 +29,20 @@ export function ServicesProcess() {
           </SplitReveal>
         </div>
 
-        {/* Thick FlowingLine Occurrence 2 of 3 connecting the 7 process steps */}
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2">
-            <FlowingLine
-              weight="section"
-              amplitude={20}
-              frequency={0.004}
-              speed={0.02}
-              drawOnScroll
-              className="h-28 md:h-40"
-            />
-          </div>
-
-          <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {process.steps.map((step) => (
-              <li
-                key={step.number}
-                className="flex flex-col justify-between gap-6 rounded-card border border-line bg-bg p-6"
-              >
-                <span className="text-label-mono text-line-accent">{step.number}</span>
-                <div className="space-y-2">
-                  <h3 className="font-sans text-xl font-medium text-ink">{step.title}</h3>
-                  <p className="text-body text-ink-muted">{step.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          {process.steps.map((step) => (
+            <li
+              key={step.number}
+              className="flex flex-col justify-between gap-6 bg-bg p-6 md:p-8"
+            >
+              <span className="font-mono text-2xl font-medium text-ink-muted">{step.number}</span>
+              <div className="space-y-2">
+                <h3 className="font-sans text-xl font-medium text-ink">{step.title}</h3>
+                <p className="text-body text-ink-muted">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
         {/* How we communicate block */}
         <div className="space-y-8 rounded-card border border-line bg-surface p-6 md:p-10">
@@ -82,3 +67,4 @@ export function ServicesProcess() {
     </section>
   );
 }
+

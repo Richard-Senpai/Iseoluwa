@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
 import { Icon } from '@/components/ui/Icon';
+import { SectionDivider } from '@/components/ui/SectionDivider';
 import { SplitReveal } from '@/components/motion/SplitReveal';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { ProjectStack } from '@/components/motion/ProjectStack';
 import { TransitionLink } from '@/components/motion/TransitionLink';
 import { ProjectIndexOverlay } from '@/features/work/components/ProjectIndexOverlay';
@@ -34,7 +34,7 @@ export interface CategoryViewProps {
  * - Header area: mono `WORK / [CATEGORY]`, Display L title, tagline, project count (`04 PROJECTS`),
  *   `Back` control (`All work`) that zooms out to `/work?category=[slug]`, mini category switcher,
  *   and `Index` toggle button.
- * - Single `FlowingLine` between header and first project.
+ * - Clean hairline divider between header and first project.
  * - Generalised `ProjectStack` with edge scroll-progress bar and zoom into case studies.
  * - End of page: `NextCategoryBanner` and `WorkClosingCta`.
  */
@@ -153,21 +153,12 @@ export function CategoryView({
               <p className="text-label-mono text-ink">{projectCountLabel}</p>
             </div>
           </div>
+
+          <SectionDivider className="my-8 md:my-12" />
         </Container>
 
-        {/* Single FlowingLine between header area and first project */}
-        <div className="pointer-events-none my-8 w-full md:my-12">
-          <FlowingLine
-            amplitude={20}
-            frequency={0.0045}
-            speed={0.022}
-            drawOnScroll
-            className="h-28 md:h-36"
-          />
-        </div>
-
         {/* Project Scroll Experience */}
-        <Container>
+        <Container className="pt-8 md:pt-12">
           <ProjectStack
             projects={projects}
             cursorLabel={stage2.cursorViewLabel}

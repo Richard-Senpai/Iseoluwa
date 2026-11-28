@@ -3,7 +3,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { Flip } from 'gsap/Flip';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
@@ -11,7 +10,7 @@ import { useGSAP } from '@gsap/react';
 
 /**
  * Single registration file for GSAP and its plugins (Tech Stack Rule 4.1).
- * All components must import `gsap`, `ScrollTrigger`, `SplitText`, `DrawSVGPlugin`,
+ * All components must import `gsap`, `ScrollTrigger`, `SplitText`,
  * `Flip`, `Draggable`, `InertiaPlugin`, and `useGSAP` from `@/lib/animation/gsap`.
  */
 let isRegistered = false;
@@ -27,7 +26,6 @@ export function registerGSAP(): void {
   gsap.registerPlugin(
     ScrollTrigger,
     SplitText,
-    DrawSVGPlugin,
     Flip,
     Draggable,
     InertiaPlugin,
@@ -42,9 +40,9 @@ export {
   gsap,
   ScrollTrigger,
   SplitText,
-  DrawSVGPlugin,
   Flip,
   Draggable,
   InertiaPlugin,
   useGSAP,
 };
+

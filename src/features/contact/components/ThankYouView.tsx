@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Container } from '@/components/ui/Container';
-import { FlowingLine } from '@/components/motion/FlowingLine';
 import { SurfaceTransition } from '@/components/motion/SurfaceTransition';
 import { Icon } from '@/components/ui/Icon';
 import { track } from '@/lib/analytics';
@@ -14,7 +13,6 @@ import { THANK_YOU_FLAG_KEY } from './ProjectRequestForm';
 export function ThankYouView() {
   const router = useRouter();
   const [authorized, setAuthorized] = useState(false);
-  const [rippleCount, setRippleCount] = useState(0);
   const { thankYou, leftColumn } = CONTACT_CONTENT;
 
   useEffect(() => {
@@ -25,10 +23,6 @@ export function ThankYouView() {
         return;
       }
       setAuthorized(true);
-      const timer = window.setTimeout(() => {
-        setRippleCount(1);
-      }, 200);
-      return () => window.clearTimeout(timer);
     } catch {
       router.replace('/contact');
     }
@@ -47,20 +41,10 @@ export function ThankYouView() {
   return (
     <SurfaceTransition>
       <section className="relative overflow-hidden bg-bg py-20 text-ink md:py-32">
-        {/* Celebratory Thick FlowingLine */}
-        <div className="pointer-events-none absolute inset-x-0 top-8 h-56 opacity-90 md:h-72">
-          <FlowingLine
-            path="loop"
-            weight="hero"
-            rippleCount={rippleCount}
-            reactToPointer
-          />
-        </div>
-
         <Container className="relative z-10">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-pill border border-line-accent bg-surface px-4 py-1.5 font-mono text-xs tracking-wider text-ink uppercase">
-              <Icon name="check" size={20} className="text-accent" />
+              <Icon name="check" size={20} className="text-ink" />
               <span>{thankYou.label}</span>
             </span>
 
