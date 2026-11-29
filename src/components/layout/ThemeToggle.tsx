@@ -106,7 +106,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={NAVIGATION_CONTENT.header.themeToggleAriaLabel}
       onClick={handleToggle}
       className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-full border border-current/20 text-current transition-colors duration-200 hover:border-line-accent',
+        'inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-line-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-accent',
         className,
       )}
     >

@@ -19,9 +19,9 @@ export interface TeamCardProps {
 }
 
 const THEME_CLASS_MAP: Record<TeamCardTheme, string> = {
-  white: 'team-theme-white border border-line',
-  black: 'team-theme-black border border-line',
-  'dark-green': 'team-theme-dark-green border border-transparent',
+  white: 'team-theme-white',
+  black: 'team-theme-black',
+  'dark-green': 'team-theme-dark-green',
 };
 
 /**
@@ -38,12 +38,18 @@ export function getMemberInitials(name: string): string {
 }
 
 /**
- * Portrait card (`src/features/about/components/TeamCard.tsx`, Prompt Section 3.2):
- * - 4:5 aspect ratio with a thin themed frame (8px) around the portrait in the card's theme colour.
- * - Portrait fills the card inside the frame using the member's `focalPoint`.
- * - Solid overlay panel at the bottom inside the frame in the card's theme colour (no gradient, no transparency)
- *   with bold name (Aeonik Medium, 22–28px), uppercase mono role (11–12px), and `add` icon on the right.
- * - Corner radius 12px on the card (`rounded-[12px]`) and 8px on the panel (`rounded-[8px]`).
+ * Team Profile Card (`src/features/about/components/TeamCard.tsx`, Restyle Prompt Part 1):
+ * - Outer card with 6px frame (`--card-frame: 6px`), large rounded corners (32px outer, 26px inner;
+ *   28px / 22px on cards under 340px wide), hairline border (`--card-border`), and soft wide shadow (`--card-shadow`).
+ * - 4:5 portrait filling the card inside the frame using each member's `focalPoint`, scaling slightly (`1.03`) on hover.
+ * - Bottom scrim covering the lower 50% of the portrait, fading smoothly from transparent to the card's
+ *   theme colour (`--card-scrim`, >= 90% opaque behind all text so text contrast is always >= 4.5:1).
+ * - Text inset 18px (`--card-inset: 18px`) from the photo's left, right, and bottom edges:
+ *   1. Name row: Aeonik Medium (`font-medium`), 24px mobile / 26px desktop, tight tracking, with a 20px
+ *      outlined `verified` badge (`--card-badge`: `--green-deep` on white, `--green-signal` on black & dark-green).
+ *   2. Role line: Aeonik Regular, 14–15px, muted text (`--ink-muted`), 1–2 lines at most.
+ *   3. Bottom row: mono counter (`01`, `02`, etc., IBM Plex Mono, 11px, muted) on the left;
+ *      soft decorative pill (`View profile` + 18px `add` icon, 44px height, 18px horizontal padding) on the right.
  */
 export function TeamCard({
   member,
@@ -72,35 +78,37 @@ export function TeamCard({
       onMouseEnter={onMouseEnterCard}
       onMouseLeave={onMouseLeaveCard}
       className={cn(
-        'group relative block aspect-[4/5] w-full overflow-hidden rounded-[12px] p-2 text-left transition-shadow duration-200 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-line-accent',
+        'team-card group relative block aspect-[4/5] w-full overflow-hidden text-left transition-shadow duration-300 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-accent',
         THEME_CLASS_MAP[theme],
       )}
     >
-      {/* Inner 4:5 portrait frame */}
+      {/* Inner 4:5 portrait frame (6px inside card edge, 26px radius or 22px under 340px card width) */}
       <div
         data-flip-id={!isClone ? `team-portrait-${member.id}` : undefined}
         data-testid={!isClone ? `team-card-portrait-${member.id}` : undefined}
-        className="relative h-full w-full overflow-hidden rounded-[8px] bg-surface"
+        className="team-card-portrait relative h-full w-full overflow-hidden bg-surface"
       >
         {hasPortrait ? (
-          <Media
-            type="image"
-            src={member.portrait.src}
-            alt={member.portrait.alt}
-            aspectRatio="4/5"
-            priority={priority}
-            loading={priority ? undefined : 'eager'}
-            blurDataURL={member.portrait.blurDataURL}
-            objectPosition={objectPosition}
-            sizes="(max-width: 768px) 78vw, (max-width: 1280px) 34vw, 380px"
-            className="h-full w-full rounded-[8px]"
-          />
+          <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
+            <Media
+              type="image"
+              src={member.portrait.src}
+              alt={member.portrait.alt}
+              aspectRatio="4/5"
+              priority={priority}
+              loading={priority ? undefined : 'eager'}
+              blurDataURL={member.portrait.blurDataURL}
+              objectPosition={objectPosition}
+              sizes="(max-width: 768px) 78vw, (max-width: 1280px) 34vw, 400px"
+              className="h-full w-full rounded-none"
+            />
+          </div>
         ) : (
           <div
             role="img"
             aria-label={member.portrait.alt}
             data-testid={!isClone ? `team-card-initials-${member.id}` : undefined}
-            className="flex h-full w-full items-center justify-center rounded-[8px] bg-surface text-ink"
+            className="flex h-full w-full items-center justify-center bg-surface text-ink"
           >
             <span className="font-sans text-4xl font-medium tracking-[-0.03em]">
               {getMemberInitials(member.name)}
@@ -108,26 +116,66 @@ export function TeamCard({
           </div>
         )}
 
-        {/* Solid bottom overlay panel inside the frame (solid bg-bg, no gradient, no transparency) */}
+        {/* Bottom 50% gradient scrim into the card's theme colour (no backdrop-filter, no glass) */}
+        <div
+          aria-hidden="true"
+          data-testid={!isClone ? `team-card-scrim-${member.id}` : undefined}
+          style={{ background: 'var(--card-scrim)' }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+        />
+
+        {/* Text content sitting on the opaque end of the scrim with 18px inset (--card-inset) */}
         <div
           data-testid={!isClone ? `team-card-panel-${member.id}` : undefined}
-          className=" absolute right-2 bottom-2 left-2 flex items-center justify-between gap-3 rounded-[8px] bg-bg px-4 py-3.5 text-ink"
+          className="absolute inset-x-0 bottom-0 flex flex-col justify-end bg-transparent px-[var(--card-inset)] pb-[var(--card-inset)] text-ink"
         >
-          <div className="min-w-0 flex-1 space-y-1">
-            <p className="truncate font-sans text-[clamp(1.375rem,1.8vw,1.75rem)] leading-[1.12] font-medium tracking-[-0.02em] text-ink">
+          {/* Name row + Verified badge */}
+          <div className="flex items-center gap-1.5">
+            <p
+              data-testid={!isClone ? `team-card-name-${member.id}` : undefined}
+              className="truncate font-sans text-[24px] leading-[1.15] font-medium tracking-[-0.025em] text-ink lg:text-[26px]"
+            >
               {member.name}
             </p>
-            <p className="truncate font-mono text-[11px] leading-[1.3] font-medium tracking-[0.04em] text-ink-muted uppercase md:text-[12px]">
-              {member.role}
-            </p>
+            <span
+              aria-hidden="true"
+              data-testid={!isClone ? `team-card-badge-${member.id}` : undefined}
+              style={{ color: 'var(--card-badge)' }}
+              className="inline-flex shrink-0 items-center"
+            >
+              <Icon name="verified" size={20} />
+            </span>
           </div>
 
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-transform duration-200 group-hover:scale-105"
+          {/* Role line (Aeonik Regular, 14–15px, muted text colour, 1–2 lines at most) */}
+          <p
+            data-testid={!isClone ? `team-card-role-${member.id}` : undefined}
+            className="mt-1 line-clamp-2 font-sans text-[14px] leading-[1.35] font-normal text-ink-muted lg:text-[15px]"
           >
-            <Icon name="add" size={20} />
-          </span>
+            {member.role}
+          </p>
+
+          {/* Bottom row: mono counter on the left, decorative "View profile +" soft pill on the right */}
+          <div className="mt-3.5 flex items-center justify-between gap-3">
+            <span
+              data-testid={!isClone ? `team-card-counter-${member.id}` : undefined}
+              className="font-mono text-[11px] leading-[1.3] font-medium tracking-[0.04em] text-ink-muted uppercase"
+            >
+              {member.orderNumber}
+            </span>
+
+            <span
+              aria-hidden="true"
+              data-testid={!isClone ? `team-card-pill-${member.id}` : undefined}
+              style={{
+                boxShadow: 'var(--card-pill-shadow)',
+              }}
+              className="inline-flex h-[44px] shrink-0 items-center gap-1.5 rounded-[999px] bg-[var(--card-pill-bg)] px-[18px] font-sans text-[14px] leading-none font-medium text-[var(--card-pill-ink)] transition-[background-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:bg-[var(--card-pill-bg-hover)]"
+            >
+              <span>{TEAM_CARDS_CONTENT.viewProfileLabel}</span>
+              <Icon name="add" size={18} />
+            </span>
+          </div>
         </div>
       </div>
     </button>

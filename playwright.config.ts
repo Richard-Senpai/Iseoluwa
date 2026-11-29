@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
-const systemChromium = fs.existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined;
+const systemChromium = ['/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) =>
+  fs.existsSync(p),
+);
 
 export default defineConfig({
   testDir: './src/tests/e2e',

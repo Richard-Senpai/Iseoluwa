@@ -166,13 +166,31 @@ To enable Aeonik in production:
   - Cycles through `white` (`#FFFFFF` bg / `#0A0A0A` ink), `black` (`#0A0A0A` bg / `#FFFFFF` ink), and `dark-green` (`#0B4D34` bg / `#FFFFFF` ink) via scoped token classes (`.team-theme-white`, `.team-theme-black`, `.team-theme-dark-green` in `src/styles/tokens.css`).
   - Guarantees no two neighbouring cards share a theme, including across the endless loop wrap-around (for 4 members: `white`, `black`, `dark-green`, `black`).
 - **Cards (`TeamCard.tsx`)**:
-  - 4:5 portrait inside an 8px themed frame (`rounded-[12px]`) with a solid bottom overlay panel (`rounded-[8px]`, no gradient, no transparency) displaying the bold member name, uppercase mono role, and `add` icon.
+  - Soft, modern profile card matching the reference: 6px frame (`--card-frame: 6px`), large rounded corners (`32px` outer / `26px` inner, or `28px` / `22px` on cards under `340px` wide via container query), hairline border (`--card-border`), and wide gentle shadow (`--card-shadow`).
+  - 4:5 portrait filling the frame with subtle `1.03` scale on hover, fading over the bottom 50% through `--card-scrim` into the card's theme colour (at least 90% opaque behind all text so text contrast is always >= 4.5:1; zero backdrop blur or glass).
+  - Text inset `18px` (`--card-inset: 18px`): bold name (`24px` mobile / `26px` desktop) with a `20px` outlined Material Symbol `verified` badge (`--green-deep` on white, `--green-signal` on black and dark-green), regular role line (`14–15px`, muted, max 2 lines), and a bottom row pairing the mono counter (`01`, `02`, etc., `11px`) with a `44px` decorative (`aria-hidden="true"`) `"View profile +"` soft pill (`#F1F1EE`/`#0A0A0A` on white, `#1B1B1B`/`#FFFFFF` on black, `#12603F`/`#FFFFFF` on dark-green).
 - **Carousel (`CardCarousel.tsx`)**:
   - Endless horizontal loop with left and right clone sets (`aria-hidden="true"` and `inert`) so wide viewports never show a gap and only original cards are focusable.
   - Supports mouse/touch drag with momentum and snapping (`Draggable` + `InertiaPlugin`), ArrowLeft/ArrowRight keys, Prev/Next buttons, horizontal trackpad wheel, and clicking a neighbour to centre it.
-  - Active card is full scale (`1`) and crisp (`filter: none`); inactive cards are scaled to `0.9`, dimmed (`0.72`), and softly blurred (`3px` mobile, `2px` desktop; blur skipped on low-power devices).
-  - Entrance lift (`ScrollTrigger` once) followed by continuous whole-pixel levitation (`snap: { y: 1 }`) with an opposite-phase breathing ground shadow element.
+  - **Desktop (`>= 1024px`)**: Card width `clamp(300px, 28vw, 400px)`, gap `24px`. Three central cards (the active card and one neighbour on each side at `scale(0.94)`) are 100% clear (`filter: none`, `opacity: 1`). Cards further out (`distance >= 2`) get at most `blur(1.5px)` and a light dim (`opacity: 0.88`).
+  - **Tablet (`768px–1023px`)**: Active card centred (`filter: none`, `opacity: 1`); neighbours partly visible with `blur(1px)` at most and `opacity: 0.96`.
+  - **Mobile (`< 768px`)**: One card centred (`min(78vw, 340px)`), neighbours partly visible at the edges with `blur(1.5px)` at most and ~5% dim (`opacity: 0.95`).
+  - Smooth `0.4s` CSS transition on `filter`, `transform`, and `opacity`; blur is skipped completely on low-power devices (`useMotionPreference`).
+  - Entrance lift (`ScrollTrigger` once) followed by continuous whole-pixel levitation (`snap: { y: 1 }`) with an opposite-phase breathing ground shadow tuned to blend with `--card-shadow`.
 - **Profile Dialog (`TeamDialog.tsx`)**:
   - Renders one native `<dialog>` per member in the server-rendered HTML for SEO and accessibility, opened via `showModal()` with a solid 60% black scrim (`backdrop:bg-black/60`, zero backdrop blur).
-  - Matches the opened card's scoped theme (`white`, `black`, or `dark-green`), zooms the portrait from the card into the left column via GSAP `Flip`, and reveals the right column with a short mask rise (`clearProps` on completion).
+  - Matches the opened card's scoped theme (`white`, `black`, or `dark-green`), shares the card portrait's `26px` inner corner radius (`rounded-[26px]`), zooms the portrait from the card into the left column via GSAP `Flip`, and reveals the right column with a short mask rise (`clearProps` on completion).
   - Includes previous/next member navigation inside the dialog, focus restoration to the opening card on close, and founder-specific chapters, note, and Reach me block (`View my portfolio` with `target="_blank"` and `rel="noopener noreferrer"`).
+
+---
+
+## 7. Menu Overlay & Header Readability (`MenuOverlay.tsx`, `Header.tsx`, `tokens.css`)
+
+- **Cause of Previous Readability Issue**:
+  1. `MenuOverlay.tsx` previously mixed the `.surface-inverse` scope with hard-coded dark-theme utility values (`text-[#f5f5f3]`, `text-[#8f8f8a]`, `divide-[#242424]`, `border-[#242424]`, `text-green-signal`), and animated link items from `opacity: 0`. In dark mode (`.dark .surface-inverse`, where `--bg` is `#ffffff`), `#f5f5f3` links and `#19e37a` active/hover text became near-invisible against the white background.
+  2. `Header.tsx` previously applied a semi-transparent blurred bar (`bg-[#0a0a0a]/95 text-[#ffffff] backdrop-blur-md`) whenever `isMenuOpen` was true, rather than using `.surface-inverse`, and `.surface-inverse` did not re-declare `--inverse-bg` and `--inverse-ink` for nested primary buttons.
+- **Resolution**:
+  - `.surface-inverse` and `.dark .surface-inverse` in `src/styles/tokens.css` re-declare `--bg`, `--surface`, `--ink`, `--ink-muted`, `--line`, `--line-accent`, `--inverse-bg`, and `--inverse-ink`.
+  - Both `MenuOverlay` and `Header` (while `isMenuOpen` is true) use the solid, opaque `.surface-inverse` scope (`bg-bg text-ink`, zero transparency, zero `backdrop-filter`).
+  - All links, counters, contact details, status labels, and header controls (`Wordmark`, `Menu`/`Close` toggle, `ThemeToggle`, `Let's talk` button) use semantic tokens (`text-ink`, `text-ink-muted`, `border-line`, `bg-line-accent`) and pass >= 4.5:1 WCAG AA contrast in both light and dark modes from the first frame.
+

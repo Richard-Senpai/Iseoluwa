@@ -15,10 +15,15 @@ import { MOTION } from '@/config/motion';
 import { cn } from '@/lib/utils';
 
 /**
- * Full-screen Menu Overlay (Design System Section 7 & Home Prompt Section 4):
- * - Giant editorial links (Home, Services, Work, About, FAQ, Contact).
- * - Mono block with email and WhatsApp, plus green status dot with "Available for new projects".
- * - Smooth GSAP open/close animation, Escape key handling, and full keyboard focus trap.
+ * Full-screen Menu Overlay (Design System Sections 7 & 14.1, Menu Fix Prompt Part 3):
+ * - Own solid, opaque `.surface-inverse` surface (black with white text in light mode,
+ *   white with black text in dark mode; zero transparency and zero backdrop blur).
+ * - Giant editorial links (Home, Services, Work, About, FAQ, Contact) in full `--ink`
+ *   (Display L), with the current page marked by an accent underline (`--line-accent`)
+ *   and hover/focus states showing a clear accent underline and visible focus ring.
+ * - Mono contact block (email, WhatsApp, Instagram), status line ("Available for new projects"),
+ *   and studio taglines all pass >= 4.5:1 contrast in both themes.
+ * - Focus trapping (including header controls and menu links), Escape to close, and scroll lock.
  */
 export function MenuOverlay() {
   const pathname = usePathname();
@@ -28,6 +33,16 @@ export function MenuOverlay() {
 
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // Lock page scroll while menu is open
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMenuOpen]);
 
   // Close menu on Escape and trap Tab focus inside while open
   useEffect(() => {
@@ -77,38 +92,47 @@ export function MenuOverlay() {
       const el = overlayRef.current;
       if (!el) return;
 
+      gsap.killTweensOf(el);
+      gsap.killTweensOf('.menu-link-item');
+
       if (shouldSimplifyMotion) {
         gsap.set(el, {
           autoAlpha: isMenuOpen ? 1 : 0,
           yPercent: 0,
         });
+        gsap.set('.menu-link-item', { clearProps: 'transform,opacity' });
         return;
       }
 
       if (isMenuOpen) {
-        gsap.to(el, {
-          autoAlpha: 1,
-          yPercent: 0,
-          duration: MOTION.duration.pageTransition,
-          ease: MOTION.ease.reveal,
-        });
+        // Set opaque surface & full opacity from the very first frame (no flash of unreadable text)
+        gsap.set(el, { autoAlpha: 1 });
         gsap.fromTo(
-          '.menu-link-item',
-          { yPercent: 40, opacity: 0 },
+          el,
+          { yPercent: -2 },
           {
             yPercent: 0,
-            opacity: 1,
-            duration: MOTION.duration.reveal,
+            duration: MOTION.duration.micro,
+            ease: MOTION.ease.reveal,
+            clearProps: 'transform',
+          },
+        );
+        gsap.fromTo(
+          '.menu-link-item',
+          { yPercent: 28 },
+          {
+            yPercent: 0,
+            duration: MOTION.duration.reveal * 0.65,
             stagger: MOTION.stagger.items,
             ease: MOTION.ease.reveal,
-            delay: 0.1,
+            clearProps: 'transform',
           },
         );
       } else {
         gsap.to(el, {
           autoAlpha: 0,
           yPercent: -4,
-          duration: 0.4,
+          duration: 0.3,
           ease: MOTION.ease.smoothOut,
         });
       }
@@ -125,7 +149,7 @@ export function MenuOverlay() {
       aria-label={NAVIGATION_CONTENT.header.menuOpenLabel}
       aria-hidden={!isMenuOpen}
       className={cn(
-        'surface-inverse fixed inset-0 z-40 flex flex-col justify-between pt-28 pb-12',
+        'surface-inverse fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-bg pt-28 pb-12 text-ink',
         !isMenuOpen && 'pointer-events-none invisible opacity-0',
       )}
     >
@@ -135,31 +159,44 @@ export function MenuOverlay() {
             aria-label={NAVIGATION_CONTENT.header.menuOpenLabel}
             className="lg:col-span-8"
           >
-            <ul className="divide-y divide-[#242424] border-y border-[#242424]">
+            <ul className="divide-y divide-line border-y border-line">
               {NAVIGATION_CONTENT.mainLinks.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
-                  <li key={item.href} className="menu-link-item overflow-hidden">
-                    <TransitionLink
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={cn(
-                        'group flex items-baseline justify-between py-4 transition-colors duration-200 md:py-5',
-                        isActive ? 'text-green-signal' : 'text-[#f5f5f3] hover:text-green-signal',
-                      )}
-                    >
-                      <span className="flex items-baseline gap-5 md:gap-8">
-                        <span className="text-label-mono text-[#8f8f8a] group-hover:text-green-signal">
-                          {item.number}
+                  <li key={item.href} className="overflow-hidden">
+                    <div className="menu-link-item">
+                      <TransitionLink
+                        href={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className="group flex items-baseline justify-between py-4 text-ink transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-line-accent md:py-5"
+                      >
+                        <span className="flex items-baseline gap-5 md:gap-8">
+                          <span className="text-label-mono text-ink-muted transition-colors duration-200 group-hover:text-line-accent">
+                            {item.number}
+                          </span>
+                          <span
+                            className={cn(
+                              'text-display-l relative inline-block text-ink',
+                              'after:absolute after:right-0 after:-bottom-1 after:left-0 after:h-[3px] after:bg-line-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)]',
+                              isActive
+                                ? 'after:origin-left after:scale-x-100'
+                                : 'after:origin-right after:scale-x-0 group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:origin-left group-focus-visible:after:scale-x-100',
+                            )}
+                          >
+                            {item.label}
+                          </span>
                         </span>
-                        <span className="text-display-l">{item.label}</span>
-                      </span>
-                      <Icon
-                        name="arrow_outward"
-                        size={24}
-                        className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                      />
-                    </TransitionLink>
+                        <Icon
+                          name="arrow_outward"
+                          size={24}
+                          className="text-ink transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-line-accent"
+                        />
+                      </TransitionLink>
+                    </div>
                   </li>
                 );
               })}
@@ -168,7 +205,7 @@ export function MenuOverlay() {
 
           <div className="flex flex-col justify-between gap-8 lg:col-span-4 lg:pl-8">
             <div className="space-y-6">
-              <Label withStatusDot muted={false} className="text-[#f5f5f3]">
+              <Label withStatusDot muted={false} className="text-ink">
                 {SITE_CONTENT.statusText}
               </Label>
 

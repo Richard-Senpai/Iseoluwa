@@ -6,7 +6,7 @@ export type { IconName };
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName;
-  size?: 20 | 24;
+  size?: 18 | 20 | 24;
   label?: string;
 }
 

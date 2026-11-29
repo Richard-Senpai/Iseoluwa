@@ -341,10 +341,10 @@ export function CardCarousel<T>({
           if (shadowEl) {
             const shadowTween = gsap.fromTo(
               shadowEl,
-              { scaleX: 1, opacity: 0.22 },
+              { scaleX: 1, opacity: 0.14 },
               {
                 scaleX: 0.88,
-                opacity: 0.14,
+                opacity: 0.08,
                 duration: dur / 2,
                 ease: 'sine.inOut',
                 repeat: -1,
@@ -371,7 +371,7 @@ export function CardCarousel<T>({
           scale: MOTION.cardCarousel.liftInitialScale,
           transformPerspective: 1000,
         });
-        gsap.set(shadowEls, { scaleX: 0.65, opacity: 0.08 });
+        gsap.set(shadowEls, { scaleX: 0.65, opacity: 0.05 });
 
         entranceTrigger = ScrollTrigger.create({
           trigger: rootEl,
@@ -401,7 +401,7 @@ export function CardCarousel<T>({
               const dist = Math.abs(idx - centerV);
               gsap.to(sh, {
                 scaleX: 1,
-                opacity: 0.22,
+                opacity: 0.14,
                 duration: MOTION.cardCarousel.liftDuration,
                 delay: Math.min(dist, 3) * MOTION.cardCarousel.liftStagger,
                 ease: MOTION.ease.reveal,
@@ -618,13 +618,19 @@ export function CardCarousel<T>({
         <div
           ref={trackRef}
           data-testid="card-carousel-track"
-          className="flex w-max items-center gap-4 md:gap-6"
+          className="flex w-max items-center gap-4 md:gap-5 lg:gap-6"
         >
           {trackEntries.map((entry) => {
             const key = `${getKey(entry.item)}-copy-${entry.copyIndex}`;
-            const isSlotActive = entry.realIndex === activeIndex;
+            const rawDiff = Math.abs(entry.realIndex - activeIndex);
+            const ringDist = total > 0 ? Math.min(rawDiff, total - rawDiff) : 0;
+            const isSlotActive = ringDist === 0;
+            const isImmediateNeighbor = ringDist === 1;
             const isPriority =
-              entry.copyIndex === 1 && (entry.realIndex === 0 || entry.realIndex === 1 || entry.realIndex === total - 1);
+              entry.copyIndex === 1 &&
+              (entry.realIndex === 0 ||
+                entry.realIndex === 1 ||
+                entry.realIndex === total - 1);
 
             return (
               <div
@@ -632,10 +638,11 @@ export function CardCarousel<T>({
                 data-carousel-slot={entry.virtualIndex}
                 data-real-index={entry.realIndex}
                 data-copy-index={entry.copyIndex}
+                data-distance={ringDist}
                 data-active={isSlotActive ? 'true' : 'false'}
                 aria-hidden={entry.isClone ? 'true' : undefined}
                 inert={entry.isClone ? true : undefined}
-                className="relative w-[min(78vw,340px)] shrink-0 md:w-[clamp(280px,26vw,380px)]"
+                className="team-card-slot relative w-[min(78vw,340px)] shrink-0 md:w-[clamp(280px,36vw,340px)] lg:w-[clamp(300px,28vw,400px)]"
               >
                 {/* Entrance lift wrapper */}
                 <div data-carousel-lift className="relative">
@@ -649,7 +656,17 @@ export function CardCarousel<T>({
                     }
                     className="relative"
                   >
-                    {/* Scale / Opacity / Blur state wrapper (active card ends at filter: none, scale: 1, opacity: 1) */}
+                    {/*
+                      Scale / Opacity / Blur state wrapper (Prompt Part 2):
+                      - Active card (ringDist === 0): scale 1, opacity 1, filter: none on all screens.
+                      - Immediate neighbours (ringDist === 1):
+                        * Mobile (<768px): scale 0.94, opacity 0.95 (~5% dim), blur(1.5px).
+                        * Tablet (768–1023px): scale 0.94, opacity 0.96, blur(1px).
+                        * Desktop (>=1024px): scale 0.94, opacity 1, filter: none (three central cards 100% clear).
+                      - Cards further out (ringDist >= 2):
+                        * scale 0.9, opacity 0.88, blur(1.5px) at most.
+                      - Blur is skipped entirely on low-power devices or under reduced motion.
+                    */}
                     <div
                       data-testid={
                         !entry.isClone
@@ -657,13 +674,18 @@ export function CardCarousel<T>({
                           : `team-card-clone-visual-${getKey(entry.item)}-${entry.copyIndex}`
                       }
                       data-active={isSlotActive ? 'true' : 'false'}
+                      data-distance={ringDist}
                       className={cn(
-                        'transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                        'transition-[transform,opacity,filter] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
                         isSlotActive
                           ? 'scale-100 opacity-100 [filter:none]'
-                          : isLowPower || reducedMotion
-                            ? 'scale-90 opacity-[0.72] [filter:none]'
-                            : 'scale-90 opacity-[0.72] blur-[3px] md:blur-[2px]',
+                          : isImmediateNeighbor
+                            ? isLowPower || reducedMotion
+                              ? 'scale-[0.94] opacity-[0.95] [filter:none] md:opacity-[0.96] lg:opacity-100'
+                              : 'scale-[0.94] opacity-[0.95] blur-[1.5px] md:opacity-[0.96] md:blur-[1px] lg:opacity-100 lg:[filter:none]'
+                            : isLowPower || reducedMotion
+                              ? 'scale-90 opacity-[0.88] [filter:none]'
+                              : 'scale-90 opacity-[0.88] blur-[1.5px] md:blur-[1px] lg:blur-[1.5px]',
                       )}
                     >
                       {renderCard({
@@ -695,11 +717,11 @@ export function CardCarousel<T>({
                     </div>
                   </div>
 
-                  {/* Soft ground shadow ellipse beneath each card (separate element so the card never gets a filter) */}
+                  {/* Soft ground shadow ellipse beneath each card, tuned with --card-shadow so they read as one soft shadow */}
                   <div
                     aria-hidden="true"
                     data-carousel-shadow
-                    className="pointer-events-none mx-auto mt-5 h-3.5 w-[76%] rounded-full bg-ink/20 blur-md dark:bg-black/60"
+                    className="pointer-events-none mx-auto mt-4 h-3 w-[70%] rounded-full bg-ink/15 blur-md dark:bg-black/45"
                   />
                 </div>
               </div>

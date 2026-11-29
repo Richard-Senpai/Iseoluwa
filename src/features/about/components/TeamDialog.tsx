@@ -361,12 +361,12 @@ export function TeamDialog({
               {/* Scrollable Dialog Body: Stacked on mobile, 2 columns on tablet/desktop */}
               <div className="flex-1 overflow-y-auto">
                 <div className="grid grid-cols-1 md:grid-cols-12">
-                  {/* Left Column (or Top on Mobile): 4:5 Portrait */}
+                  {/* Left Column (or Top on Mobile): 4:5 Portrait (26px inner radius matching TeamCard) */}
                   <div className="border-b border-line bg-surface p-4 md:col-span-5 md:border-r md:border-b-0 md:p-6">
                     <div
                       data-flip-id={`team-portrait-${member.id}`}
                       data-testid={`team-dialog-portrait-${member.id}`}
-                      className="relative mx-auto h-[42dvh] max-h-[420px] w-full overflow-hidden rounded-[12px] bg-surface md:h-auto md:max-h-none md:aspect-[4/5]"
+                      className="relative mx-auto h-[42dvh] max-h-[420px] w-full overflow-hidden rounded-[26px] bg-surface md:h-auto md:max-h-none md:aspect-[4/5]"
                     >
                       {member.portrait.src ? (
                         <Media
@@ -377,13 +377,13 @@ export function TeamDialog({
                           blurDataURL={member.portrait.blurDataURL}
                           objectPosition={objectPosition}
                           sizes="(max-width: 768px) 92vw, 440px"
-                          className="h-full w-full rounded-[12px]"
+                          className="h-full w-full rounded-[26px]"
                         />
                       ) : (
                         <div
                           role="img"
                           aria-label={member.portrait.alt}
-                          className="flex h-full w-full items-center justify-center rounded-[12px] bg-surface text-ink"
+                          className="flex h-full w-full items-center justify-center rounded-[26px] bg-surface text-ink"
                         >
                           <span className="font-sans text-4xl font-medium">
                             {getMemberInitials(member.name)}

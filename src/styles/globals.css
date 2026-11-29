@@ -131,6 +131,32 @@
     transform: scaleX(1);
     transform-origin: left center;
   }
+
+  /* Team Card (Prompt Part 1.1): 32px outer / 26px inner radius, or 28px / 22px on cards under 340px wide */
+  .team-card-slot {
+    container-type: inline-size;
+  }
+
+  .team-card {
+    border-radius: 32px;
+    padding: var(--card-frame);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .team-card-portrait {
+    border-radius: 26px;
+  }
+
+  @container (max-width: 339.9px) {
+    .team-card {
+      border-radius: 28px;
+    }
+
+    .team-card-portrait {
+      border-radius: 22px;
+    }
+  }
 }
 
 /* View Transitions API circular reveal for theme toggle */

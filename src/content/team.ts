@@ -266,6 +266,7 @@ export function assignTeamCardThemes(count: number): TeamCardTheme[] {
 
 export const TEAM_CARDS_CONTENT = {
   openProfileAriaPrefix: 'Open profile for',
+  viewProfileLabel: 'View profile',
   focusHeadingLabel: 'FOCUS',
   chaptersHeadingLabel: 'THE FOUNDER IN FOUR CHAPTERS',
   founderNoteLabel: 'FOUNDER\u2019S NOTE',
