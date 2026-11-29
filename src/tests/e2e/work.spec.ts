@@ -12,9 +12,8 @@ test.describe('Iséoluwa Work Section E2E Flow', () => {
 
     await expect(brandingPanel).toHaveAttribute('data-active', 'true');
     await expect(page.getByTestId('work-swiper-counter')).toHaveText('01 / 03');
-    await expect(brandingPanel.getByTestId('concept-project-badge')).toHaveText(
-      'CONCEPT PROJECT',
-    );
+    // Real brands do not show a concept project badge
+    await expect(brandingPanel.getByTestId('concept-project-badge')).toHaveCount(0);
 
     await brandingPanel.focus();
     await page.keyboard.press('ArrowRight');
@@ -41,24 +40,19 @@ test.describe('Iséoluwa Work Section E2E Flow', () => {
     await openBtn.click();
     await expect(overlay).toHaveAttribute('aria-hidden', 'false');
 
-    await page.getByTestId('work-index-item-northfield-legal').click();
+    await page.getByTestId('work-index-item-ashandbill').click();
     await expect(overlay).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test('clicking a concept project opens its case study and Back returns to the category and selector', async ({
+  test('clicking a real brand project opens its case study and Back returns to the category and selector', async ({
     page,
   }) => {
     await page.goto('/work/branding');
-    await page.locator('#project-card-ayo-roasters a').click();
+    await page.locator('#project-card-tekora a').click();
 
-    await expect(page).toHaveURL(/\/work\/branding\/ayo-roasters$/);
-    await expect(page.locator('main h1')).toHaveText('Ayo Roasters');
-    await expect(page.getByTestId('concept-project-badge').first()).toHaveText(
-      'CONCEPT PROJECT',
-    );
-    await expect(page.getByTestId('case-study-photo-credits')).toContainText(
-      'Photo credits:',
-    );
+    await expect(page).toHaveURL(/\/work\/branding\/tekora$/);
+    await expect(page.locator('main h1')).toHaveText('Tekora');
+    await expect(page.getByTestId('concept-project-badge')).toHaveCount(0);
 
     // Back from case study returns to /work/branding
     await page.getByTestId('back-to-category').click();

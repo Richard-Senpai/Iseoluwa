@@ -9,9 +9,9 @@ import { chromium } from '@playwright/test';
 const BASE_URL = process.env.CONCEPTS_BASE_URL || '';
 const OUTPUT_ROOT = path.resolve(process.cwd(), 'public/media/projects');
 const ORIGINALS_ROOT = path.resolve(process.cwd(), 'assets/originals/sites');
-const SYSTEM_CHROMIUM = fsSync.existsSync('/usr/bin/chromium')
-  ? '/usr/bin/chromium'
-  : undefined;
+const SYSTEM_CHROMIUM = ['/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) =>
+  fsSync.existsSync(p),
+);
 
 const SITES = [
   {
@@ -53,21 +53,21 @@ const SITES = [
     ],
   },
   {
-    slug: 'divathea',
-    title: 'Divathea',
+    slug: 'alberto-watch',
+    title: 'Alberto Watch Company',
     kind: 'real',
-    displayHost: 'divathea.com',
+    displayHost: 'alberto-watch-iota.vercel.app',
     canvasBg: '#121210',
     chromeBg: '#FAF8F5',
     chromeInk: '#141413',
     accentHex: '#19E37A',
-    eyebrow: 'DIVATHEA · LIVE WEBSITE',
-    headline: 'A website designed and built for Divathea.',
+    eyebrow: 'ALBERTO WATCH COMPANY · LIVE WEBSITE',
+    headline: 'A website designed and built for Alberto Watch Company.',
     subline: 'Designed and engineered by Iséoluwa.',
     navItems: ['HOME', 'COLLECTIONS', 'ABOUT', 'CONTACT'],
     cards: [
-      { tag: '01 / STOREFRONT', title: 'Divathea Digital Flagship', meta: 'divathea.com' },
-      { tag: '02 / INTERFACE', title: 'Responsive Desktop & Mobile', meta: 'Web Design' },
+      { tag: '01 / STOREFRONT', title: 'Alberto Watch Company', meta: 'alberto-watch-iota.vercel.app' },
+      { tag: '02 / INTERFACE', title: 'Responsive Desktop & Mobile', meta: 'UI/UX Design' },
       { tag: '03 / ENGINEERING', title: 'Production Web Build', meta: 'Iséoluwa' },
     ],
   },

@@ -5,15 +5,11 @@ import { chromium } from '@playwright/test';
 
 const BASE_URL = process.env.CONCEPTS_BASE_URL || 'http://localhost:3000';
 const OUTPUT_ROOT = path.resolve(process.cwd(), 'public/media/concepts');
-const SYSTEM_CHROMIUM = fsSync.existsSync('/usr/bin/chromium')
-  ? '/usr/bin/chromium'
-  : undefined;
+const SYSTEM_CHROMIUM = ['/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) =>
+  fsSync.existsSync(p),
+);
 
 const SLUGS = [
-  'ayo-roasters',
-  'marlo-and-finch',
-  'northfield-legal',
-  'sol-skin',
   'haven-stays',
   'adire-atelier',
   'ledgerly',
@@ -30,7 +26,7 @@ const FRAMES = [
   { id: 'gallery-02', width: 800, height: 1000 }, // @2x -> 1600x2000 (4:5)
 ];
 
-const VIDEO_LOOP_SLUGS = ['ayo-roasters', 'haven-stays', 'fresh-basket'];
+const VIDEO_LOOP_SLUGS = ['haven-stays', 'fresh-basket'];
 
 async function pngBufferToWebpBuffer(page, pngBuffer, targetWidth, targetHeight) {
   const base64Png = pngBuffer.toString('base64');

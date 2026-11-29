@@ -16,7 +16,7 @@ import { track } from '@/lib/analytics';
  * - Placed right after Selected Work on `/`.
  * - Section label: `RECENT BUILDS`
  * - Headline: `Websites we have built.`
- * - Four compact cards for the 4 real sites (`icestein-grillz`, `crtx-nutrition`, `divathea`, `richard-portfolio`),
+ * - Four compact cards for the 4 real sites (`icestein-grillz`, `crtx-nutrition`, `alberto-watch`, `richard-portfolio`),
  *   each showing its 16:9 `hero.webp`, title, service tags, `LIVE SITE` badge, link to its case study,
  *   and a direct `Visit live ↗` external link.
  */

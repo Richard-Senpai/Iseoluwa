@@ -56,7 +56,10 @@ export function CaseStudyView({
     if (project.kind === 'sample') {
       track('work_sample_viewed', { slug: project.slug });
     }
-  }, [project.kind, project.slug]);
+    if (category.slug === 'branding' && project.kind === 'real') {
+      track('work_brand_viewed', { slug: project.slug });
+    }
+  }, [category.slug, project.kind, project.slug]);
 
   const handleBackToCategory = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -122,20 +125,86 @@ export function CaseStudyView({
     });
   };
 
-  const fullGallery = project.media.gallery.filter((item) => item.layout === 'full');
-  const twoUpGallery = project.media.gallery.filter((item) => item.layout === 'two-up');
-  const offsetGallery = project.media.gallery.filter(
-    (item) => item.layout === 'offset-right' || item.layout === 'offset-left',
-  );
+  // Group gallery items in their original sequence so consecutive 'two-up' items render side-by-side
+  const galleryBlocks: Array<
+    | { kind: 'single'; slot: (typeof project.media.gallery)[number] }
+    | {
+        kind: 'two-up';
+        slots: [
+          (typeof project.media.gallery)[number],
+          (typeof project.media.gallery)[number]?,
+        ];
+      }
+  > = [];
 
+  for (let i = 0; i < project.media.gallery.length; i++) {
+    const slot = project.media.gallery[i]!;
+    if (slot.layout === 'two-up') {
+      const nextSlot = project.media.gallery[i + 1];
+      if (nextSlot && nextSlot.layout === 'two-up') {
+        galleryBlocks.push({ kind: 'two-up', slots: [slot, nextSlot] });
+        i += 1;
+      } else {
+        galleryBlocks.push({ kind: 'two-up', slots: [slot] });
+      }
+    } else {
+      galleryBlocks.push({ kind: 'single', slot });
+    }
+  }
+
+  const hasGallery = project.media.gallery.length > 0;
   const hasHighlights = Boolean(project.highlights && project.highlights.length > 0);
   const hasBuiltWith = Boolean(project.builtWith && project.builtWith.length > 0);
   const hasChallengeApproach = Boolean(project.challenge && project.approach);
 
   const closingPrimaryHref =
-    category.slug === 'websites'
-      ? `/contact?package=build-only&source=case-study-${project.slug}`
-      : undefined;
+    category.slug === 'branding'
+      ? `/contact?package=brand-only&source=case-study-${project.slug}`
+      : category.slug === 'websites'
+        ? `/contact?package=build-only&source=case-study-${project.slug}`
+        : undefined;
+
+  const closingHeadline =
+    category.slug === 'branding' ? WORK_CONTENT.closingCta.brandHeadline : undefined;
+
+  const renderGallerySlotMedia = (slot: (typeof project.media.gallery)[number]) => {
+    const isNatural = slot.aspectRatio === 'natural' && Boolean(slot.width && slot.height);
+    if (slot.type === 'video' && slot.src && slot.poster) {
+      return (
+        <LoopVideo
+          src={slot.src}
+          poster={slot.poster}
+          alt={slot.alt}
+          aspectRatio={slot.aspectRatio === 'natural' ? '16/9' : slot.aspectRatio}
+        />
+      );
+    }
+
+    const mediaNode = (
+      <Media
+        type={
+          slot.type === 'image'
+            ? 'image'
+            : slot.type === 'typographic'
+              ? 'typographic'
+              : 'placeholder'
+        }
+        src={slot.src}
+        alt={slot.alt}
+        label={slot.label}
+        aspectRatio={slot.aspectRatio}
+        width={slot.width}
+        height={slot.height}
+        blurDataURL={slot.blurDataURL}
+        objectPosition={slot.objectPosition}
+        typographicTitle={slot.typographicTitle ?? project.title}
+        typographicTags={slot.typographicTags ?? project.services}
+      />
+    );
+
+    // Do not wrap natural-ratio brand images in Parallax (which scales/translates inside overflow-hidden and crops edges)
+    return isNatural ? mediaNode : <Parallax>{mediaNode}</Parallax>;
+  };
 
   return (
     <>
@@ -154,7 +223,7 @@ export function CaseStudyView({
             </a>
 
             <div className="flex flex-wrap items-center gap-3">
-              {project.kind === 'real' && (
+              {project.kind === 'real' && project.liveUrl && (
                 <span
                   data-testid="live-site-badge"
                   className="text-label-mono inline-flex items-center gap-1.5 rounded-pill border border-line px-2.5 py-0.5 text-ink"
@@ -222,27 +291,47 @@ export function CaseStudyView({
                   src={project.media.hero.src}
                   poster={project.media.hero.poster}
                   alt={project.media.hero.alt}
-                  aspectRatio={project.media.hero.aspectRatio}
+                  aspectRatio={
+                    project.media.hero.aspectRatio === 'natural'
+                      ? '16/9'
+                      : project.media.hero.aspectRatio
+                  }
                 />
               ) : (
                 <Media
-                  type={project.media.hero.type === 'image' ? 'image' : 'placeholder'}
+                  type={
+                    project.media.hero.type === 'image'
+                      ? 'image'
+                      : project.media.hero.type === 'typographic'
+                        ? 'typographic'
+                        : 'placeholder'
+                  }
                   src={project.media.hero.src}
                   alt={project.media.hero.alt}
                   label={project.media.hero.label}
-                  aspectRatio={project.media.hero.aspectRatio}
+                  blurDataURL={project.media.hero.blurDataURL}
+                  objectPosition={project.media.hero.objectPosition}
+                  typographicTitle={project.media.hero.typographicTitle ?? project.title}
+                  typographicTags={project.media.hero.typographicTags ?? project.services}
+                  aspectRatio="16/9"
                   priority
                 />
               )}
             </Parallax>
           </div>
 
-          {/* 2. Meta Row (only renders non-empty fields; never shows client or year if omitted) */}
+          {/* 2. Meta Row (only renders non-empty fields; never shows optional fields if omitted) */}
           <dl className="grid grid-cols-1 gap-6 border-y border-line py-8 sm:grid-cols-2 md:grid-cols-4">
             {project.client && project.kind !== 'sample' && (
               <div className="space-y-2">
                 <dt className="text-label-mono text-ink-muted">{stage3.metaLabels.client}</dt>
                 <dd className="font-mono text-sm text-ink">{project.client}</dd>
+              </div>
+            )}
+            {project.industry && (
+              <div className="space-y-2">
+                <dt className="text-label-mono text-ink-muted">{stage3.metaLabels.industry}</dt>
+                <dd className="font-mono text-sm text-ink">{project.industry}</dd>
               </div>
             )}
             {project.year && (
@@ -270,6 +359,34 @@ export function CaseStudyView({
               <div className="space-y-2">
                 <dt className="text-label-mono text-ink-muted">{stage3.metaLabels.role}</dt>
                 <dd className="font-mono text-sm text-ink">{project.role}</dd>
+              </div>
+            )}
+            {project.deliverables && project.deliverables.length > 0 && (
+              <div className="space-y-2">
+                <dt className="text-label-mono text-ink-muted">{stage3.metaLabels.deliverables}</dt>
+                <dd>
+                  <TagList items={project.deliverables} className="text-ink" />
+                </dd>
+              </div>
+            )}
+            {project.colors && project.colors.length > 0 && (
+              <div className="space-y-2">
+                <dt className="text-label-mono text-ink-muted">{stage3.metaLabels.colors}</dt>
+                <dd className="flex flex-wrap items-center gap-2">
+                  {project.colors.map((hex) => (
+                    <span
+                      key={hex}
+                      className="inline-flex items-center gap-1.5 rounded-pill border border-line px-2.5 py-1 font-mono text-xs text-ink"
+                    >
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: hex }}
+                        className="h-2.5 w-2.5 rounded-full border border-line"
+                      />
+                      <span>{hex}</span>
+                    </span>
+                  ))}
+                </dd>
               </div>
             )}
           </dl>
@@ -381,110 +498,87 @@ export function CaseStudyView({
         </section>
       )}
 
-      {/* 5. Gallery (Full bleed, Two-up, Offset blocks with inner Parallax and Reveal) */}
-      <section className="border-t border-line py-[var(--section-pad-y)]">
-        <Container className="space-y-12 md:space-y-20">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Label>{stage3.sections.gallery}</Label>
-            {project.kind === 'real' && project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  track('work_live_site_clicked', {
-                    slug: project.slug,
-                    url: project.liveUrl!,
-                  })
-                }
-                className="text-label-mono inline-flex items-center gap-2 text-ink transition-colors hover:text-line-accent"
+      {/* 5. Gallery (rendered only when the project has gallery items; omitted when a brand has no uploads yet) */}
+      {hasGallery && (
+        <section
+          data-testid="case-study-gallery-section"
+          className="border-t border-line py-[var(--section-pad-y)]"
+        >
+          <Container className="space-y-12 md:space-y-20">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <Label>{stage3.sections.gallery}</Label>
+              {project.kind === 'real' && project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    track('work_live_site_clicked', {
+                      slug: project.slug,
+                      url: project.liveUrl!,
+                    })
+                  }
+                  className="text-label-mono inline-flex items-center gap-2 text-ink transition-colors hover:text-line-accent"
+                >
+                  <span>{stage3.visitLiveSiteLabel}</span>
+                  <Icon name="arrow_outward" size={20} />
+                </a>
+              )}
+            </div>
+
+            {galleryBlocks.map((block, idx) => {
+              if (block.kind === 'two-up') {
+                return (
+                  <div
+                    key={`gallery-twoup-${idx}`}
+                    className="grid grid-cols-1 items-start gap-8 md:grid-cols-2"
+                  >
+                    {block.slots.map((slot, sIdx) =>
+                      slot ? (
+                        <Reveal key={`twoup-slot-${sIdx}`} delay={sIdx * 0.08}>
+                          {renderGallerySlotMedia(slot)}
+                        </Reveal>
+                      ) : null,
+                    )}
+                  </div>
+                );
+              }
+
+              const { slot } = block;
+              if (slot.layout === 'offset-left' || slot.layout === 'offset-right') {
+                return (
+                  <div key={`gallery-offset-${idx}`} className="grid grid-cols-1 lg:grid-cols-12">
+                    <Reveal
+                      className={
+                        slot.layout === 'offset-left'
+                          ? 'lg:col-span-8 lg:col-start-1'
+                          : 'lg:col-span-9 lg:col-start-4'
+                      }
+                    >
+                      {renderGallerySlotMedia(slot)}
+                    </Reveal>
+                  </div>
+                );
+              }
+
+              return <Reveal key={`gallery-full-${idx}`}>{renderGallerySlotMedia(slot)}</Reveal>;
+            })}
+
+            {/* Quiet mono photo credit line at bottom of case study */}
+            {SHOW_PHOTO_CREDITS && project.credits && project.credits.length > 0 && (
+              <p
+                data-testid="case-study-photo-credits"
+                className="text-label-mono border-t border-line pt-6 text-ink-muted"
               >
-                <span>{stage3.visitLiveSiteLabel}</span>
-                <Icon name="arrow_outward" size={20} />
-              </a>
+                {stage3.photoCreditsPrefix}{' '}
+                {project.credits
+                  .map((c) => `${c.photographer} (${c.source})`)
+                  .join(' · ')}
+              </p>
             )}
-          </div>
-
-          {/* Offset editorial frame (e.g. gallery-1 4:5 mobile screens) */}
-          {offsetGallery.map((slot, idx) => (
-            <div key={`offset-${idx}`} className="grid grid-cols-1 lg:grid-cols-12">
-              <Reveal
-                className={
-                  slot.layout === 'offset-left'
-                    ? 'lg:col-span-8 lg:col-start-1'
-                    : 'lg:col-span-9 lg:col-start-4'
-                }
-              >
-                <Parallax>
-                  <Media
-                    type={slot.type === 'image' ? 'image' : 'placeholder'}
-                    src={slot.src}
-                    alt={slot.alt}
-                    label={slot.label}
-                    aspectRatio={slot.aspectRatio}
-                  />
-                </Parallax>
-              </Reveal>
-            </div>
-          ))}
-
-          {/* Full-bleed block (e.g. gallery-2 16:9 desktop sections) */}
-          {fullGallery.map((slot, idx) => (
-            <Reveal key={`full-${idx}`}>
-              <Parallax>
-                {slot.type === 'video' && slot.src && slot.poster ? (
-                  <LoopVideo
-                    src={slot.src}
-                    poster={slot.poster}
-                    alt={slot.alt}
-                    aspectRatio={slot.aspectRatio}
-                  />
-                ) : (
-                  <Media
-                    type={slot.type === 'image' ? 'image' : 'placeholder'}
-                    src={slot.src}
-                    alt={slot.alt}
-                    label={slot.label}
-                    aspectRatio={slot.aspectRatio}
-                  />
-                )}
-              </Parallax>
-            </Reveal>
-          ))}
-
-          {/* Two-up portrait grid */}
-          {twoUpGallery.length > 0 && (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {twoUpGallery.map((slot, idx) => (
-                <Reveal key={`twoup-${idx}`} delay={idx * 0.08}>
-                  <Parallax>
-                    <Media
-                      type={slot.type === 'image' ? 'image' : 'placeholder'}
-                      src={slot.src}
-                      alt={slot.alt}
-                      label={slot.label}
-                      aspectRatio={slot.aspectRatio}
-                    />
-                  </Parallax>
-                </Reveal>
-              ))}
-            </div>
-          )}
-
-          {/* Quiet mono photo credit line at bottom of case study */}
-          {SHOW_PHOTO_CREDITS && project.credits && project.credits.length > 0 && (
-            <p
-              data-testid="case-study-photo-credits"
-              className="text-label-mono border-t border-line pt-6 text-ink-muted"
-            >
-              {stage3.photoCreditsPrefix}{' '}
-              {project.credits
-                .map((c) => `${c.photographer} (${c.source})`)
-                .join(' · ')}
-            </p>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
       {/* 6. Optional Client Quote (rendered only if project.testimonial exists) */}
       {project.testimonial && (
@@ -536,11 +630,21 @@ export function CaseStudyView({
               className="overflow-hidden rounded-card lg:col-span-6"
             >
               <Media
-                type={nextProject.media.hero.type === 'image' ? 'image' : 'placeholder'}
+                type={
+                  nextProject.media.hero.type === 'image'
+                    ? 'image'
+                    : nextProject.media.hero.type === 'typographic'
+                      ? 'typographic'
+                      : 'placeholder'
+                }
                 src={nextProject.media.hero.src}
                 alt={nextProject.media.hero.alt}
                 label={nextProject.media.hero.label}
-                aspectRatio={nextProject.media.hero.aspectRatio}
+                blurDataURL={nextProject.media.hero.blurDataURL}
+                objectPosition={nextProject.media.hero.objectPosition}
+                typographicTitle={nextProject.media.hero.typographicTitle ?? nextProject.title}
+                typographicTags={nextProject.media.hero.typographicTags ?? nextProject.services}
+                aspectRatio="16/9"
               />
             </div>
           </a>
@@ -551,6 +655,7 @@ export function CaseStudyView({
       <WorkClosingCta
         contextLocation={`case_study_${project.slug}`}
         primaryHref={closingPrimaryHref}
+        headline={closingHeadline}
       />
     </>
   );

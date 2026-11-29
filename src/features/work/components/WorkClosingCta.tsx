@@ -15,16 +15,17 @@ import { track } from '@/lib/analytics';
 export interface WorkClosingCtaProps {
   contextLocation: string;
   primaryHref?: string;
+  headline?: string;
 }
 
 /**
  * Closing call-to-action for `/work/[category]` and `/work/[category]/[slug]`
  * (Work Prompt Sections 6 & 7 + Fixes Prompt Parts 3 & 4):
- * - Headline: "Have a project like this? Let's build something excellent."
+ * - Headline: "Have a project like this? Let's build something excellent." (or "Want a brand like this?" on brand case studies)
  * - Buttons: "Start a project", "Book a free 20-minute call", and "Message us on WhatsApp"
  * - Wrapped in `SurfaceTransition` so the page smoothly transitions to dark into the Footer.
  */
-export function WorkClosingCta({ contextLocation, primaryHref }: WorkClosingCtaProps) {
+export function WorkClosingCta({ contextLocation, primaryHref, headline }: WorkClosingCtaProps) {
   const { closingCta } = WORK_CONTENT;
   const { isTouch } = useMotionPreference();
   const setCursor = useUIStore((s) => s.setCursor);
@@ -44,7 +45,7 @@ export function WorkClosingCta({ contextLocation, primaryHref }: WorkClosingCtaP
                 className="block"
               >
                 <SplitReveal as="h2" className="text-display-xl text-balance text-ink">
-                  {closingCta.headline}
+                  {headline ?? closingCta.headline}
                 </SplitReveal>
               </div>
             </div>

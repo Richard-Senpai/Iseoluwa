@@ -265,7 +265,7 @@ export function ProjectStack({
                     <TagList items={project.services} />
                   </div>
                   <div className="flex items-center gap-2.5">
-                    {project.kind === 'real' && (
+                    {project.kind === 'real' && project.liveUrl && (
                       <span
                         data-testid="live-site-badge"
                         className="text-label-mono inline-flex items-center gap-1.5 rounded-pill border border-line px-2.5 py-0.5 text-ink"
@@ -304,15 +304,29 @@ export function ProjectStack({
                         src={project.media.src}
                         poster={project.media.poster}
                         alt={project.media.alt}
-                        aspectRatio={project.media.aspectRatio}
+                        aspectRatio={
+                          project.media.aspectRatio === 'natural'
+                            ? '16/9'
+                            : project.media.aspectRatio
+                        }
                       />
                     ) : (
                       <Media
-                        type={project.media.type === 'image' ? 'image' : 'placeholder'}
+                        type={
+                          project.media.type === 'image'
+                            ? 'image'
+                            : project.media.type === 'typographic'
+                              ? 'typographic'
+                              : 'placeholder'
+                        }
                         src={project.media.src}
                         alt={project.media.alt}
                         label={project.media.label}
-                        aspectRatio={project.media.aspectRatio}
+                        blurDataURL={project.media.blurDataURL}
+                        objectPosition={project.media.objectPosition}
+                        typographicTitle={project.media.typographicTitle ?? project.title}
+                        typographicTags={project.media.typographicTags ?? project.services}
+                        aspectRatio="16/9"
                         priority={index === 0}
                       />
                     )}

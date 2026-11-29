@@ -68,10 +68,12 @@ export function WhatWeDo() {
         >
           {activePreviewService && (
             <Media
-              type={activePreviewService.previewSrc ? 'image' : 'placeholder'}
+              type={activePreviewService.previewSrc ? 'image' : 'typographic'}
               src={activePreviewService.previewSrc}
               alt={activePreviewService.title}
               label={activePreviewService.previewLabel}
+              typographicTitle={activePreviewService.previewLabel}
+              typographicTags={activePreviewService.tags}
               aspectRatio="4/5"
               className="border-line bg-surface shadow-none"
             />

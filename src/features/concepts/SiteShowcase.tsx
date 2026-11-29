@@ -40,17 +40,17 @@ interface FallbackVisualSpec {
 }
 
 const FALLBACK_SPECS: Record<string, FallbackVisualSpec> = {
-  divathea: {
+  'alberto-watch': {
     canvasBg: '#121210',
     chromeBg: '#FAF8F5',
     chromeInk: '#141413',
     accentHex: '#19E37A',
-    eyebrow: 'DIVATHEA · LIVE WEBSITE',
-    headline: 'A website designed and built for Divathea.',
+    eyebrow: 'ALBERTO WATCH COMPANY · LIVE WEBSITE',
+    headline: 'A website designed and built for Alberto Watch Company.',
     subline: 'Designed and engineered by Iséoluwa.',
     navItems: ['HOME', 'COLLECTIONS', 'STORY', 'CONTACT'],
     cards: [
-      { tag: '01', title: 'Editorial Storefront', meta: 'divathea.com' },
+      { tag: '01', title: 'Alberto Watch Company', meta: 'alberto-watch-iota.vercel.app' },
       { tag: '02', title: 'Responsive Layout', meta: 'Desktop & Mobile' },
       { tag: '03', title: 'Direct Experience', meta: 'Built by Iséoluwa' },
     ],

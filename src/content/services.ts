@@ -1,3 +1,4 @@
+import { REAL_BRAND_PROJECTS } from '@/content/brands';
 import type { ServiceItem } from '@/types/services';
 
 /**
@@ -26,8 +27,10 @@ export const SERVICES: readonly ServiceItem[] = [
           'Who you serve, what makes you different, and how you should sound across every touchpoint.',
         // TODO: confirm with the team
         deliverables: ['Positioning statement', 'Audience summary', 'Voice and tone notes'],
-        previewImage: '/media/concepts/ayo-roasters/hero.webp',
-        previewAlt: 'Ayo Roasters brand strategy and identity board',
+        previewImage: REAL_BRAND_PROJECTS[0]?.media.src,
+        previewAlt: 'Tekora brand identity, image 1',
+        previewTitle: REAL_BRAND_PROJECTS[0]?.title ?? 'Tekora',
+        previewTags: REAL_BRAND_PROJECTS[0]?.services ?? ['BRAND IDENTITY'],
       },
       {
         id: 'branding-identity',
@@ -41,8 +44,10 @@ export const SERVICES: readonly ServiceItem[] = [
           'Typography',
           'Simple supporting graphics',
         ],
-        previewImage: '/media/concepts/marlo-and-finch/hero.webp',
-        previewAlt: 'Marlo & Finch logo and visual identity system',
+        previewImage: REAL_BRAND_PROJECTS[1]?.media.src,
+        previewAlt: 'Bernie brand identity, image 1',
+        previewTitle: REAL_BRAND_PROJECTS[1]?.title ?? 'Bernie',
+        previewTags: REAL_BRAND_PROJECTS[1]?.services ?? ['BRAND IDENTITY'],
       },
       {
         id: 'branding-guidelines',
@@ -55,8 +60,10 @@ export const SERVICES: readonly ServiceItem[] = [
           'Type hierarchy',
           'Tone of voice',
         ],
-        previewImage: '/media/concepts/northfield-legal/hero.webp',
-        previewAlt: 'Northfield Legal brand guidelines specimen',
+        previewImage: REAL_BRAND_PROJECTS[2]?.media.src,
+        previewAlt: 'AshandBill brand identity, image 1',
+        previewTitle: REAL_BRAND_PROJECTS[2]?.title ?? 'AshandBill',
+        previewTags: REAL_BRAND_PROJECTS[2]?.services ?? ['BRAND IDENTITY'],
       },
       {
         id: 'branding-collateral',
@@ -65,8 +72,10 @@ export const SERVICES: readonly ServiceItem[] = [
           'Ready-to-use everyday assets so your launch looks coherent from day one.',
         // TODO: confirm with the team
         deliverables: ['Social media templates', 'Business cards', 'Pitch deck design'],
-        previewImage: '/media/concepts/sol-skin/hero.webp',
-        previewAlt: 'Sol Skin packaging and brand collateral system',
+        previewImage: REAL_BRAND_PROJECTS[3]?.media.src,
+        previewAlt: 'Puresprout brand identity, image 1',
+        previewTitle: REAL_BRAND_PROJECTS[3]?.title ?? 'Puresprout',
+        previewTags: REAL_BRAND_PROJECTS[3]?.services ?? ['BRAND IDENTITY'],
       },
     ],
     outcomesHeading: 'WHAT YOU CAN EXPECT',
@@ -166,8 +175,8 @@ export const SERVICES: readonly ServiceItem[] = [
           'Fast hosting setup',
           'Technical SEO basics',
         ],
-        previewImage: '/media/projects/divathea/hero.webp',
-        previewAlt: 'Divathea website performance and CMS structure',
+        previewImage: '/media/projects/alberto-watch/hero.webp',
+        previewAlt: 'Alberto Watch Company storefront and collection showcase',
       },
       {
         id: 'web-care',

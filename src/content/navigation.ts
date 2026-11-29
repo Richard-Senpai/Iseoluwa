@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   href: string;
   number: string;
+  badge?: string;
 }
 
 export interface NavigationContent {
@@ -64,6 +65,7 @@ export const NAVIGATION_CONTENT: NavigationContent = {
     { number: '04', label: 'About', href: '/about' },
     { number: '05', label: 'FAQ', href: '/faq' },
     { number: '06', label: 'Contact', href: '/contact' },
+    { number: '07', label: 'Academy', href: '/learn', badge: 'SOON' },
   ],
   footer: {
     newsletter: {

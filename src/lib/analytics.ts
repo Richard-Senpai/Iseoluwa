@@ -49,7 +49,10 @@ export type AnalyticsEventName =
   | 'currency_switched'
   | 'work_live_site_clicked'
   | 'home_builds_strip_clicked'
-  | 'work_sample_viewed';
+  | 'work_sample_viewed'
+  | 'work_brand_viewed'
+  | 'academy_waitlist_submitted'
+  | 'academy_interest_selected';
 
 export type AnalyticsEventProps = Record<string, string | number | boolean | undefined>;
 

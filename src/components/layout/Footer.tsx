@@ -152,13 +152,18 @@ export function Footer() {
               <p className="text-label-mono text-ink-muted">{columnHeadings.navigation}</p>
               <ul className="space-y-2.5">
                 {NAVIGATION_CONTENT.mainLinks.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.href} className="flex items-center gap-2">
                     <TransitionLink
                       href={link.href}
                       className="link-underline text-body text-ink"
                     >
                       {link.label}
                     </TransitionLink>
+                    {link.badge && (
+                      <span className="text-label-mono rounded-pill border border-line px-2 py-0.5 text-[10px] text-ink-muted">
+                        {link.badge}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

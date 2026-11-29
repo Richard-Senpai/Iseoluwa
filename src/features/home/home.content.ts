@@ -1,3 +1,5 @@
+import { REAL_BRAND_PROJECTS } from '@/content/brands';
+
 export interface ServiceRowItem {
   number: string;
   title: string;
@@ -160,8 +162,8 @@ export const HOME_CONTENT: HomeContent = {
         description:
           'Strategy, logo, and a complete visual identity that people remember and trust.',
         tags: ['STRATEGY', 'IDENTITY', 'GUIDELINES'],
-        previewLabel: 'BRAND PREVIEW 4:5',
-        previewSrc: '/media/concepts/ayo-roasters/hero.webp',
+        previewLabel: 'Tekora',
+        previewSrc: REAL_BRAND_PROJECTS[0]?.media.src,
       },
       {
         number: '02',

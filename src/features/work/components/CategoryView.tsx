@@ -72,7 +72,7 @@ export function CategoryView({
       targetHref: backHref,
       originKey,
       fromRect: saved?.rect ?? null,
-      label: saved?.label ?? `${category.title.toUpperCase()} · PROJECT MEDIA 16:9`,
+      label: saved?.label ?? category.title.toUpperCase(),
       title: category.title,
     });
   };

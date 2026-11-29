@@ -2,9 +2,9 @@ export type WorkCategorySlug = 'branding' | 'websites' | 'marketing';
 
 export type ProjectKind = 'real' | 'concept' | 'sample';
 
-export type MediaSlotType = 'placeholder' | 'image' | 'video';
+export type MediaSlotType = 'placeholder' | 'image' | 'video' | 'typographic';
 
-export type MediaAspectRatio = '16/9' | '4/5' | '1/1';
+export type MediaAspectRatio = '16/9' | '4/5' | '1/1' | 'natural';
 
 export type GalleryBlockLayout = 'full' | 'two-up' | 'offset-left' | 'offset-right';
 
@@ -17,6 +17,11 @@ export interface ProjectMediaSlot {
   blurDataURL?: string;
   alt: string;
   layout?: GalleryBlockLayout;
+  width?: number;
+  height?: number;
+  objectPosition?: string;
+  typographicTitle?: string;
+  typographicTags?: string[];
 }
 
 export interface ProjectTestimonial {
@@ -50,7 +55,10 @@ export interface ProjectItem {
   number: string;
   title: string;
   year?: string;
+  industry?: string;
   services: string[];
+  deliverables?: string[];
+  colors?: string[];
   client?: string;
   role?: string;
   liveUrl?: string;

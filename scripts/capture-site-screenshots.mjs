@@ -7,9 +7,9 @@ import { chromium } from '@playwright/test';
 
 const ROOT_DIR = process.cwd();
 const ORIGINALS_ROOT = path.resolve(ROOT_DIR, 'assets/originals/sites');
-const SYSTEM_CHROMIUM = fsSync.existsSync('/usr/bin/chromium')
-  ? '/usr/bin/chromium'
-  : undefined;
+const SYSTEM_CHROMIUM = ['/usr/bin/chromium', '/usr/bin/google-chrome'].find((p) =>
+  fsSync.existsSync(p),
+);
 
 const SITES_TO_CAPTURE = [
   {
@@ -27,11 +27,11 @@ const SITES_TO_CAPTURE = [
     displayHost: 'crtxnutrition.com',
   },
   {
-    slug: 'divathea',
-    title: 'Divathea',
-    url: 'https://divathea.com/',
+    slug: 'alberto-watch',
+    title: 'Alberto Watch Company',
+    url: 'https://alberto-watch-iota.vercel.app/',
     kind: 'real',
-    displayHost: 'divathea.com',
+    displayHost: 'alberto-watch-iota.vercel.app',
   },
   {
     slug: 'richard-portfolio',
@@ -136,6 +136,36 @@ async function resolveTargetFrameOrPage(page, url) {
   return page;
 }
 
+async function dismissOverlaysAndSettle(page) {
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+  await page.addStyleTag({ content: POPUP_CSS }).catch(() => {});
+  await page
+    .evaluate(async () => {
+      const buttons = Array.from(document.querySelectorAll('button'));
+      for (const btn of buttons) {
+        const text = (btn.textContent || '').trim().toLowerCase();
+        const aria = (btn.getAttribute('aria-label') || '').trim().toLowerCase();
+        if (
+          text === 'dismiss' ||
+          text === '×' ||
+          text === 'x' ||
+          aria.includes('dismiss') ||
+          aria.includes('close notification')
+        ) {
+          btn.click();
+        }
+      }
+      // Trigger lazy content by scrolling once and returning to top
+      window.scrollTo(0, 900);
+      await new Promise((r) => setTimeout(r, 300));
+      window.scrollTo(0, 1800);
+      await new Promise((r) => setTimeout(r, 300));
+      window.scrollTo(0, 0);
+    })
+    .catch(() => {});
+  await page.waitForTimeout(450);
+}
+
 async function captureSite(browser, site, skipExisting) {
   const outDir = path.join(ORIGINALS_ROOT, site.slug);
   await fs.mkdir(outDir, { recursive: true });
@@ -169,7 +199,7 @@ async function captureSite(browser, site, skipExisting) {
       throw new Error('Blocked by anti-bot challenge or verification screen');
     }
 
-    await desktopPage.addStyleTag({ content: POPUP_CSS }).catch(() => {});
+    await dismissOverlaysAndSettle(desktopPage);
 
     await desktopPage.evaluate(() => window.scrollTo(0, 0));
     await desktopPage.waitForTimeout(400);
@@ -221,7 +251,7 @@ async function captureSite(browser, site, skipExisting) {
     });
     await resolveTargetFrameOrPage(mobilePage, site.url);
     await mobilePage.waitForTimeout(1500);
-    await mobilePage.addStyleTag({ content: POPUP_CSS }).catch(() => {});
+    await dismissOverlaysAndSettle(mobilePage);
 
     await mobilePage.evaluate(() => window.scrollTo(0, 0));
     await mobilePage.waitForTimeout(400);

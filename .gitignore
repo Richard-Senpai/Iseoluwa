@@ -19,3 +19,5 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+content/generated/brand-media.json
+src/content/generated/brand-media.json

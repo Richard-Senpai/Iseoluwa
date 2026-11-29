@@ -2,7 +2,7 @@ export type ConceptFrameId = 'hero' | 'gallery-01' | 'gallery-02';
 
 export interface ConceptBrandConfig {
   slug: string;
-  kind: 'branding' | 'websites' | 'marketing';
+  kind: 'websites' | 'marketing';
   name: string;
   subtitle: string;
   location: string;
@@ -24,102 +24,6 @@ export interface ConceptBrandConfig {
 }
 
 export const CONCEPT_CONFIGS: readonly ConceptBrandConfig[] = [
-  // =========================================================================
-  // 01 / BRANDING
-  // =========================================================================
-  {
-    slug: 'ayo-roasters',
-    kind: 'branding',
-    name: 'Ayo Roasters',
-    subtitle: 'Specialty Coffee Roaster & Tasting Bar',
-    location: 'Victoria Island, Lagos',
-    year: '2026',
-    palette: {
-      primary: { name: 'Warm Terracotta', hex: '#B85338' },
-      secondary: { name: 'Deep Espresso', hex: '#1F1511' },
-      surface: { name: 'Unbleached Cream', hex: '#F6EFE6' },
-      ink: '#F6EFE6',
-      surfaceInk: '#1F1511',
-    },
-    deliverables: ['Logo', 'Packaging', 'Menu', 'Tote'],
-    monogram: 'AR',
-    specimenHeadline: 'Small-batch West African & East African single-origin roasts.',
-    specimenBody:
-      'Roasted weekly in Lagos. Whole-bean 250g valve pouches with harvest altitude, process method, and espresso calibration notes.',
-    referenceImage: '/images/work/branding/branding-01.png',
-    metricsOrBadges: ['LOT 04 · JOS PLATEAU', 'ROAST: MEDIUM-LIGHT', '250G WHOLE BEAN'],
-    unsplashFallbackUrl: 'https://unsplash.com/s/photos/specialty-coffee-roaster',
-  },
-  {
-    slug: 'marlo-and-finch',
-    kind: 'branding',
-    name: 'Marlo & Finch',
-    subtitle: 'Independent Bookshop & Reading Room',
-    location: 'Ikoyi, Lagos · London',
-    year: '2026',
-    palette: {
-      primary: { name: 'Forest Ink', hex: '#143328' },
-      secondary: { name: 'Brushed Brass', hex: '#C29B48' },
-      surface: { name: 'Warm Paper', hex: '#F4EFE6' },
-      ink: '#F4EFE6',
-      surfaceInk: '#143328',
-    },
-    deliverables: ['Wordmark', 'Bookmarks', 'Signage', 'Stamp'],
-    monogram: 'M&F',
-    specimenHeadline: 'Literature, essays, architecture monographs, and quiet tables.',
-    specimenBody:
-      'Blind-debossed cotton bookmarks, brass reading room desk lamps, and custom ex-libris stamps pressed into every edition.',
-    referenceImage: '/images/work/branding/branding-02.png',
-    metricsOrBadges: ['EX-LIBRIS NO. 108', 'READING ROOM PASS', 'CURATED EDITIONS'],
-    unsplashFallbackUrl: 'https://unsplash.com/s/photos/independent-bookshop-interior',
-  },
-  {
-    slug: 'northfield-legal',
-    kind: 'branding',
-    name: 'Northfield Legal',
-    subtitle: 'Modern Commercial & Infrastructure Law',
-    location: 'Lagos · London · Nairobi',
-    year: '2026',
-    palette: {
-      primary: { name: 'Deep Navy', hex: '#0E1B2E' },
-      secondary: { name: 'Architectural Slate', hex: '#5B6778' },
-      surface: { name: 'Warm Ivory', hex: '#F7F6F2' },
-      ink: '#F7F6F2',
-      surfaceInk: '#0E1B2E',
-    },
-    deliverables: ['Monogram', 'Stationery', 'Pitch Deck', 'Guidelines'],
-    monogram: 'NL',
-    specimenHeadline: 'Clear commercial counsel for cross-border ventures and energy infrastructure.',
-    specimenBody:
-      'Structured brief templates, engraved cotton correspondence cards, and boardroom transaction decks.',
-    referenceImage: '/images/work/branding/branding-03.png',
-    metricsOrBadges: ['ADVISORY BRIEF 01', 'CROSS-BORDER M&A', 'GRID SYSTEM 12-COL'],
-    unsplashFallbackUrl: 'https://unsplash.com/s/photos/minimal-office-stationery',
-  },
-  {
-    slug: 'sol-skin',
-    kind: 'branding',
-    name: 'Sol Skin',
-    subtitle: 'Clean Botanical Skincare Formulations',
-    location: 'Lagos · Accra',
-    year: '2026',
-    palette: {
-      primary: { name: 'Botanical Sage', hex: '#4B6353' },
-      secondary: { name: 'Deep Charcoal', hex: '#1A1B19' },
-      surface: { name: 'Warm Sand', hex: '#EFE9DF' },
-      ink: '#EFE9DF',
-      surfaceInk: '#1A1B19',
-    },
-    deliverables: ['Bottle Labels', 'Carton', 'Brand Book', 'Social Kit'],
-    monogram: 'SOL',
-    specimenHeadline: 'Step-numbered botanical formulations balanced for humid climates.',
-    specimenBody:
-      '01 Cloud Gel Cleanser · 02 Niacinamide + Hibiscus Mist · 03 Baobab Barrier Serum. UV-shielded amber and sage vessels.',
-    referenceImage: '/images/work/branding/branding-04.png',
-    metricsOrBadges: ['STEP 03 · BARRIER SERUM', 'PH 5.2 BALANCED', '50ML AMBER GLASS'],
-    unsplashFallbackUrl: 'https://unsplash.com/s/photos/minimal-skincare-packaging',
-  },
-
   // =========================================================================
   // 02 / WEBSITES
   // =========================================================================

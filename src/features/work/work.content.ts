@@ -31,9 +31,12 @@ export interface WorkPageContent {
     backToCategoryPrefix: string;
     metaLabels: {
       client: string;
+      industry: string;
       year: string;
       services: string;
+      deliverables: string;
       role: string;
+      colors: string;
     };
     sections: {
       overview: string;
@@ -55,6 +58,7 @@ export interface WorkPageContent {
   closingCta: {
     sectionLabel: string;
     headline: string;
+    brandHeadline: string;
     cursorLabel: string;
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
@@ -97,9 +101,12 @@ export const WORK_CONTENT: WorkPageContent = {
     backToCategoryPrefix: 'Back to',
     metaLabels: {
       client: 'CLIENT',
+      industry: 'INDUSTRY',
       year: 'YEAR',
       services: 'SERVICES',
+      deliverables: 'DELIVERABLES',
       role: 'ROLE',
+      colors: 'PALETTE',
     },
     sections: {
       overview: '01 / OVERVIEW',
@@ -121,6 +128,7 @@ export const WORK_CONTENT: WorkPageContent = {
   closingCta: {
     sectionLabel: 'START SOMETHING',
     headline: "Have a project like this? Let's build something excellent.",
+    brandHeadline: 'Want a brand like this?',
     cursorLabel: 'Talk',
     primaryCta: {
       label: 'Start a project',

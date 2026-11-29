@@ -1,4 +1,5 @@
 import { SHOW_SAMPLE_PROJECTS } from '@/config/site';
+import { REAL_BRAND_PROJECTS } from '@/content/brands';
 import type {
   ProjectItem,
   ProjectKind,
@@ -226,110 +227,15 @@ function createWebsiteProject(params: WebsiteProjectParams): ProjectItem {
 
 /**
  * Single source of truth for all studio projects across Branding, Websites, and Marketing.
- * Websites category contains 4 real websites built by Iséoluwa + 2 clearly labelled sample layouts.
+ * - Branding: 4 real brand projects (`tekora`, `bernie`, `ashandbill`, `puresprout`) from `src/content/brands.ts`.
+ * - Websites: 4 real websites built by Iséoluwa + 2 clearly labelled sample layouts.
+ * - Marketing: 4 concept campaign showcases.
  */
 export const ALL_PROJECTS: ProjectItem[] = [
   // =========================================================================
-  // 01 / BRANDING (4 Concept Projects)
+  // 01 / BRANDING (4 Real Brands from src/content/brands.ts)
   // =========================================================================
-  createConceptProject({
-    slug: 'ayo-roasters',
-    category: 'branding',
-    number: '01',
-    title: 'Ayo Roasters',
-    services: ['LOGO', 'PACKAGING', 'MENU', 'TOTE'],
-    featured: true,
-    hasVideoLoop: true,
-    result: 'A tactile roast-date identity built for shelf clarity and café warmth.',
-    summary:
-      'Ayo Roasters is a specialty coffee roaster concept set in Victoria Island, Lagos. We designed a warm terracotta, deep espresso, and unbleached cream visual system spanning whole-bean pouches, café menus, and heavyweight canvas totes.',
-    challenge:
-      'Specialty coffee packaging often leans either overly clinical or cluttered with tasting jargon. Ayo needed a system that felt unmistakably rooted in Lagos hospitality while making origin, roast profile, and brew notes effortless to read at a glance.',
-    approach:
-      'We paired a geometric wordmark with colour-coded roast stamps in warm terracotta (#B85338), deep espresso (#1F1511), and cream (#F6EFE6). Every bag features a modular front label that slots cleanly into café menu boards and wholesale dispatch boxes.',
-    outcome:
-      'A cohesive identity system ready for retail shelves, espresso bar signage, and everyday customer touchpoints.',
-    credits: [
-      {
-        photographer: 'Iseoluwa Studio Archive & Unsplash Coffee Editorial',
-        source: 'Unsplash',
-        url: 'https://unsplash.com/s/photos/specialty-coffee-packaging',
-        unsplashSearchUrl: 'https://unsplash.com/s/photos/specialty-coffee-roaster',
-      },
-    ],
-  }),
-  createConceptProject({
-    slug: 'marlo-and-finch',
-    category: 'branding',
-    number: '02',
-    title: 'Marlo & Finch',
-    services: ['WORDMARK', 'BOOKMARKS', 'SIGNAGE', 'STAMP'],
-    result: 'Quiet literary craft in forest ink, warm paper, and brushed brass.',
-    summary:
-      'Marlo & Finch is an independent bookshop and quiet reading room concept. The identity pairs an editorial wordmark with blind-debossed bookmarks, library ex-libris stamps, and understated street signage.',
-    challenge:
-      'An independent bookshop needs to feel timeless without looking dusty. The visual identity had to work equally well ink-stamped inside a paperback, foiled onto a membership card, or painted onto a timber shopfront.',
-    approach:
-      'We built the palette around forest ink (#143328), warm book paper (#F4EFE6), and muted brass (#C29B48). A custom ampersand monogram anchors the reading room passes, woven bookmarks, and curated staff-pick belly bands.',
-    outcome:
-      'An unhurried, tactile print and signage system that rewards close inspection across every paper stock.',
-    credits: [
-      {
-        photographer: 'Iseoluwa Studio Archive & Unsplash Bookshop Editorial',
-        source: 'Unsplash',
-        url: 'https://unsplash.com/s/photos/independent-bookshop',
-        unsplashSearchUrl: 'https://unsplash.com/s/photos/independent-bookshop-interior',
-      },
-    ],
-  }),
-  createConceptProject({
-    slug: 'northfield-legal',
-    category: 'branding',
-    number: '03',
-    title: 'Northfield Legal',
-    services: ['MONOGRAM', 'STATIONERY', 'PITCH DECK', 'GUIDELINES'],
-    result: 'Composed authority for a modern commercial law practice.',
-    summary:
-      'Northfield Legal is a commercial law practice advising technology and infrastructure teams. We crafted a sharp architectural monogram, cotton-stock stationery, deal pitch decks, and a comprehensive brand manual.',
-    challenge:
-      'Traditional law firms rely on interchangeable crests and dense layouts, while newer firms often strip away too much gravitas. Northfield wanted calm, modern authority across boardroom decks and legal briefs.',
-    approach:
-      'Using deep navy (#0E1B2E), slate (#5B6778), and warm ivory (#F7F6F2), we structured a strict grid system for contracts, advisory memos, and presentation slides, anchored by a precision-cut NL ligature mark.',
-    outcome:
-      'A disciplined identity and document architecture that keeps complex commercial briefings clear and consistent.',
-    credits: [
-      {
-        photographer: 'Iseoluwa Studio Archive & Unsplash Architectural Editorial',
-        source: 'Unsplash',
-        url: 'https://unsplash.com/s/photos/modern-architecture-minimal',
-        unsplashSearchUrl: 'https://unsplash.com/s/photos/minimal-office-stationery',
-      },
-    ],
-  }),
-  createConceptProject({
-    slug: 'sol-skin',
-    category: 'branding',
-    number: '04',
-    title: 'Sol Skin',
-    services: ['BOTTLE LABELS', 'CARTON', 'BRAND BOOK', 'SOCIAL KIT'],
-    result: 'Calm botanical formulation labels designed for bathroom counter clarity.',
-    summary:
-      'Sol Skin is a clean botanical skincare line formulated for humid climates. We developed apothecary-inspired bottle labels, fluted outer cartons, a formulation brand book, and a launch social kit.',
-    challenge:
-      'Skincare buyers want ingredient transparency and routine order without reading a wall of microscopic text. Each vessel needed to state its step number, active botanicals, and time of use immediately.',
-    approach:
-      'We combined muted sage (#4B6353), warm sand (#EFE9DF), and deep charcoal (#1A1B19) with a numbered routine grid (01 Cleanse, 02 Balance, 03 Barrier) across frosted glass droppers and embossed cartons.',
-    outcome:
-      'A serene packaging and digital storytelling system that brings apothecary order to daily skincare.',
-    credits: [
-      {
-        photographer: 'Iseoluwa Studio Archive & Unsplash Botanical Skincare',
-        source: 'Unsplash',
-        url: 'https://unsplash.com/s/photos/botanical-skincare-bottle',
-        unsplashSearchUrl: 'https://unsplash.com/s/photos/minimal-skincare-packaging',
-      },
-    ],
-  }),
+  ...REAL_BRAND_PROJECTS,
 
   // =========================================================================
   // 02 / WEBSITES (4 Real Websites + 2 Sample Layouts)
@@ -381,17 +287,27 @@ export const ALL_PROJECTS: ProjectItem[] = [
     ],
   }),
   createWebsiteProject({
-    slug: 'divathea',
+    slug: 'alberto-watch',
     kind: 'real',
     number: '03',
-    title: 'Divathea',
-    client: 'Divathea',
-    role: 'Web Design & Development',
-    services: ['WEB DESIGN', 'WEB DEVELOPMENT'],
-    liveUrl: 'https://divathea.com/',
-    summary: 'A website designed and built for Divathea.',
-    highlights: [],
-    builtWith: [],
+    title: 'Alberto Watch Company',
+    client: 'Alberto Watch Company',
+    role: 'UI/UX & Web Development',
+    services: ['UI/UX', 'WEB DEVELOPMENT'],
+    liveUrl: 'https://alberto-watch-iota.vercel.app/',
+    summary:
+      'Online storefront and collection showcase for Alberto Watch Company, built around curated watch categories, authenticity verification, and in-house service.',
+    highlights: [
+      'Interactive hero showcase and curated category cards across Luxury Watches, Vintage Watches, Smart Watches, and Sport Watches.',
+      'Dedicated story and service sections covering authenticity verification and in-house watch repairs, strap sizing, maintenance, and appraisals.',
+      'Product browsing experience with top-level search, shopping cart, store locator, and customer support navigation.',
+    ],
+    builtWith: [
+      'Responsive storefront layout',
+      'Interactive collection carousel',
+      'Category browsing & search',
+      'Cart & store locator navigation',
+    ],
   }),
   createWebsiteProject({
     slug: 'richard-portfolio',
@@ -561,7 +477,7 @@ export const REAL_WEBSITE_PROJECTS: ProjectItem[] = ALL_PROJECTS.filter(
 
 /**
  * Featured projects shown on the Home page Selected Work section,
- * derived from `ALL_PROJECTS` (`ayo-roasters`, `icestein-grillz`, `fresh-basket`).
+ * derived from `ALL_PROJECTS` (`tekora`, `icestein-grillz`, `fresh-basket`).
  */
 export const PROJECTS_CONTENT: ProjectItem[] = ALL_PROJECTS.filter(
   (project) => project.featured,

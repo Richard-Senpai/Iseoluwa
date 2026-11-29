@@ -32,13 +32,15 @@ src/
 │   │   ├── services/page.tsx
 │   │   ├── about/page.tsx
 │   │   ├── faq/page.tsx
+│   │   ├── learn/page.tsx                # Iséoluwa Academy coming-soon & waitlist page (/learn)
 │   │   └── contact/
 │   │       ├── page.tsx              # Contact page (/contact) with ?package= & ?source= support
 │   │       └── thank-you/page.tsx    # Post-submission confirmation (/contact/thank-you, noindex)
 │   ├── api/
 │   │   ├── newsletter/route.ts       # Newsletter subscription endpoint (Zod + honeypot)
+│   │   ├── waitlist/route.ts         # Academy waitlist endpoint (Zod + honeypot + min time + rate limit + Resend)
 │   │   └── contact/route.ts          # Contact form endpoint (Zod + honeypot + rate limit + Resend)
-│   ├── sitemap.ts                    # Includes main routes, 3 work categories, and visible projects
+│   ├── sitemap.ts                    # Includes main routes (including /learn), 3 work categories, and visible projects
 │   └── robots.ts
 ├── components/
 │   ├── ui/                           # Button, Icon, Container, Heading, Label, Tag, Accordion, ChipGroup, SectionDivider, PackagePrice
@@ -46,7 +48,7 @@ src/
 │   ├── motion/                       # SmoothScroll, Reveal, SplitReveal, ScrollText, ProjectStack,
 │   │                                 # SurfaceTransition, FooterReveal, PageTransition, TransitionLink,
 │   │                                 # Cursor, Parallax, ThemeReveal, CategorySwiper, ZoomTransition, CardCarousel
-│   └── media/                        # Media (next/image wrapper), LoopVideo, VideoPlayer
+│   └── media/                        # Media (next/image wrapper with natural ratio & typographic block modes), LoopVideo, VideoPlayer
 ├── features/
 │   ├── home/
 │   │   ├── sections/                 # Hero, Statement, SoundFamiliar, WhatWeDo, SelectedWork,
@@ -66,6 +68,10 @@ src/
 │   │   │                             # TheStandard, AboutClosingCta
 │   │   ├── about.content.ts          # All About copy, founder chapters, values, pillars, and reach data
 │   │   └── index.ts                  # Exports About sections and content
+│   ├── learn/
+│   │   ├── sections/                 # LearnHero, LearnPlanned, LearnWaitlist, LearnClosing
+│   │   ├── learn.content.ts          # All Iséoluwa Academy copy, planned areas, and waitlist labels
+│   │   └── index.ts                  # Exports Learn sections and content
 │   └── contact/
 │       ├── components/               # ContactView, ContactInfoColumn, ProjectRequestForm,
 │       │                             # BudgetPicker, ThankYouView
@@ -74,14 +80,19 @@ src/
 │       └── index.ts                  # Exports Contact components and content
 ├── content/
 │   ├── site.ts                       # Studio name, tagline, slogan, contact details, socials, founder profile
-│   ├── navigation.ts                 # Header & menu links, footer columns
+│   ├── navigation.ts                 # Header & menu links (including Academy with SOON badge), footer columns
 │   ├── packages.ts                   # Single source of truth for all 7 packages (including Custom Package), USD/NGN pricing, and matcher rules
+│   ├── brands.ts                     # Single source of truth for the 4 real brands (Tekora, Bernie, AshandBill, Puresprout) + brand-media.json wiring
 │   ├── projects.ts                   # Single source of truth for 3 categories and projects
 │   └── team.ts                       # Single source of truth for team members and assignTeamCardThemes()
 ├── lib/
 │   ├── animation/gsap.ts             # Single registration point for GSAP + plugins (ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin)
-│   ├── email/contact-emails.ts       # Studio notification + client confirmation HTML emails (Resend + dev log fallback) & saveLead()
-│   ├── schemas/contact.ts            # Shared client/server Zod schemas, getPackageDefaults(), evaluateBudgetFit()
+│   ├── email/
+│   │   ├── contact-emails.ts         # Studio notification + client confirmation HTML emails (Resend + dev log fallback) & saveLead()
+│   │   └── waitlist-emails.ts        # Academy waitlist studio notification + subscriber confirmation emails & saveWaitlistEntry()
+│   ├── schemas/
+│   │   ├── contact.ts                # Shared client/server Zod schemas, getPackageDefaults(), evaluateBudgetFit()
+│   │   └── waitlist.ts               # Shared client/server Zod schema for Academy waitlist
 │   ├── analytics.ts                  # Typed track(eventName, props?) helper
 │   ├── fonts.ts                      # IBM Plex Mono (next/font/google) + Aeonik (next/font/local)
 │   ├── rate-limit.ts                 # 5 req/hour per IP rate limiter (Upstash Redis REST + in-memory fallback)

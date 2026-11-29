@@ -22,11 +22,11 @@ export const SITES_TO_CAPTURE: SiteCaptureEntry[] = [
     displayHost: 'crtxnutrition.com',
   },
   {
-    slug: 'divathea',
-    title: 'Divathea',
-    url: 'https://divathea.com/',
+    slug: 'alberto-watch',
+    title: 'Alberto Watch Company',
+    url: 'https://alberto-watch-iota.vercel.app/',
     kind: 'real',
-    displayHost: 'divathea.com',
+    displayHost: 'alberto-watch-iota.vercel.app',
   },
   {
     slug: 'richard-portfolio',

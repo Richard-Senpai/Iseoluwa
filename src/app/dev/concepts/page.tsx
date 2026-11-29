@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BrandBoard } from '@/features/concepts/BrandBoard';
 import { BrowserFrame } from '@/features/concepts/BrowserFrame';
 import { SocialGrid } from '@/features/concepts/SocialGrid';
 import {
@@ -27,9 +26,6 @@ const VALID_CONCEPT_FRAMES: readonly ConceptFrameId[] = ['hero', 'gallery-01', '
 const VALID_SITE_FRAMES: readonly SiteShowcaseFrameId[] = ['hero', 'gallery-1', 'gallery-2'];
 
 function renderConceptFrame(config: ConceptBrandConfig, frame: ConceptFrameId) {
-  if (config.kind === 'branding') {
-    return <BrandBoard config={config} frame={frame} />;
-  }
   if (config.kind === 'websites') {
     return <BrowserFrame config={config} frame={frame} />;
   }

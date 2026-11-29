@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState, type MouseEvent } from 'react';
-import Image from 'next/image';
 import { gsap } from '@/lib/animation/gsap';
 import { Container } from '@/components/ui/Container';
 import { Label } from '@/components/ui/Label';
@@ -136,12 +135,19 @@ export function ServiceSection({ service }: ServiceSectionProps) {
                   )}
                 >
                   {activePreviewOffering && (
-                    <Image
+                    <Media
+                      type={activePreviewOffering.previewImage ? 'image' : 'typographic'}
                       src={activePreviewOffering.previewImage}
                       alt={activePreviewOffering.previewAlt}
-                      fill
+                      typographicTitle={activePreviewOffering.previewTitle ?? activePreviewOffering.title}
+                      typographicTags={
+                        activePreviewOffering.previewTags
+                          ? [...activePreviewOffering.previewTags]
+                          : undefined
+                      }
+                      aspectRatio="16/9"
                       sizes="256px"
-                      className="object-cover"
+                      className="h-full w-full"
                     />
                   )}
                 </div>
@@ -267,10 +273,14 @@ export function ServiceSection({ service }: ServiceSectionProps) {
                 className="group block space-y-4 rounded-card border border-line bg-surface p-4 transition-colors hover:border-line-accent"
               >
                 <Media
-                  type={project.media.src ? 'image' : 'placeholder'}
+                  type={project.media.src ? 'image' : project.media.type === 'typographic' ? 'typographic' : 'placeholder'}
                   src={project.media.src}
                   alt={project.media.alt}
                   label={project.media.label}
+                  blurDataURL={project.media.blurDataURL}
+                  objectPosition={project.media.objectPosition}
+                  typographicTitle={project.media.typographicTitle ?? project.title}
+                  typographicTags={project.media.typographicTags ?? project.services}
                   aspectRatio="16/9"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
@@ -279,7 +289,7 @@ export function ServiceSection({ service }: ServiceSectionProps) {
                     <h3 className="font-sans text-lg font-medium text-ink group-hover:text-line-accent">
                       {project.title}
                     </h3>
-                    {project.kind === 'real' ? (
+                    {project.kind === 'real' && project.liveUrl ? (
                       <span
                         data-testid="live-site-badge"
                         className="text-label-mono inline-flex shrink-0 items-center gap-1.5 rounded-pill border border-line px-2 py-0.5 text-ink"

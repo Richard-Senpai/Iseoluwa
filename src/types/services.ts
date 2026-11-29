@@ -8,8 +8,10 @@ export interface ServiceOffering {
   title: string;
   description: string;
   deliverables: readonly string[];
-  previewImage: string;
+  previewImage?: string;
   previewAlt: string;
+  previewTitle?: string;
+  previewTags?: readonly string[];
 }
 
 export interface ServiceFaqItem {

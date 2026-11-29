@@ -178,16 +178,26 @@ export function MenuOverlay() {
                           <span className="text-label-mono text-ink-muted transition-colors duration-200 group-hover:text-line-accent">
                             {item.number}
                           </span>
-                          <span
-                            className={cn(
-                              'text-display-l relative inline-block text-ink',
-                              'after:absolute after:right-0 after:-bottom-1 after:left-0 after:h-[3px] after:bg-line-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)]',
-                              isActive
-                                ? 'after:origin-left after:scale-x-100'
-                                : 'after:origin-right after:scale-x-0 group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:origin-left group-focus-visible:after:scale-x-100',
+                          <span className="inline-flex flex-wrap items-center gap-3 md:gap-4">
+                            <span
+                              className={cn(
+                                'text-display-l relative inline-block text-ink',
+                                'after:absolute after:right-0 after:-bottom-1 after:left-0 after:h-[3px] after:bg-line-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)]',
+                                isActive
+                                  ? 'after:origin-left after:scale-x-100'
+                                  : 'after:origin-right after:scale-x-0 group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:origin-left group-focus-visible:after:scale-x-100',
+                              )}
+                            >
+                              {item.label}
+                            </span>
+                            {item.badge && (
+                              <span
+                                data-testid={`menu-link-badge-${item.label.toLowerCase()}`}
+                                className="text-label-mono rounded-pill border border-line bg-surface px-2.5 py-0.5 text-ink"
+                              >
+                                {item.badge}
+                              </span>
                             )}
-                          >
-                            {item.label}
                           </span>
                         </span>
                         <Icon
